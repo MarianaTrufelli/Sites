@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sobre Nós - Ótica Helena | Nossa História e Valores em Angra dos Reis</title>
+  <meta name="description" content="Conheça a história da Ótica Helena em Angra dos Reis. Desde 2021 oferecendo atendimento humanizado, tecnologia de ponta e as melhores soluções para sua saúde ocular." />
+  <meta name="keywords" content="Ótica Helena, Angra dos Reis, história, valores, missão, equipe especializada, atendimento humanizado, saúde ocular" />
+
+  <!-- Open Graph basics -->
+  <meta property="og:title" content="Sobre Nós — Ótica Helena" />
+  <meta property="og:description" content="Conheça a história da Ótica Helena em Angra dos Reis. Atendimento humanizado e tecnologia de ponta." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Fonts & icons (match index.html sidebar fonts) -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind (development convenience). For production: build and serve static CSS. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" />
+
+  <style>
+    :root{
+      --primary-red:#C1121F;
+      --dark-gray:#333333;
+      --light-gray:#f8f9fa;
+      --pure-white:#ffffff;
+      --woodz-border:#e0e0e0;
+      --focus-ring:#2563eb;
+      --sidebar-width:280px;
+      --sidebar-mobile-width:75vw;
+      --touch-size:44px;
+      --max-width:1200px;
+      --muted:#6b7280;
+      --transition-fast: 180ms;
+    }
+
+    html { box-sizing: border-box; font-size: 16px; }
+    *,*::before,*::after { box-sizing: inherit; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: #f8fafb;
+      color: var(--dark-gray);
+      margin: 0;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.45;
+    }
+
+    .sr-only{
+      position: absolute !important;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0);
+      white-space: nowrap; border: 0;
+    }
+
+    /* Sidebar (copied and aligned to index.html exactly) */
+    #fh5co-aside{
+      width:280px;
+      position:fixed;
+      left:0;
+      top:0;
+      bottom:0;
+      background:var(--pure-white);
+      border-right:1px solid var(--woodz-border);
+      padding:40px 18px;
+      z-index:1200;
+      overflow-y:auto;
+      -webkit-overflow-scrolling: touch;
+      transition: left .32s cubic-bezier(.39,.58,.57,1);
+    }
+
+    #fh5co-logo{ margin:0 0 24px 6px; }
+    #fh5co-logo a{ color:var(--dark-gray); text-transform:uppercase; font-family:'Playfair Display',serif; font-size:1.6rem; font-weight:600; display:inline-block; text-decoration:none;}
+
+    #fh5co-main-menu{ padding: 0; margin: 0 0 1rem 0; list-style: none; }
+    #fh5co-main-menu ul{ margin:0; padding:0; list-style:none; }
+    #fh5co-main-menu li{ margin:0 0 6px 0; }
+    #fh5co-main-menu a{ display:block; padding:10px 12px; color:var(--dark-gray); border-radius:8px; font-family:'Montserrat',sans-serif; text-decoration:none; transition: background .2s ease, color .2s ease; }
+    #fh5co-main-menu a:hover,
+    #fh5co-main-menu a:focus,
+    #fh5co-main-menu a:focus-visible { background: var(--light-gray); color: var(--primary-red); outline: none; }
+    /* keep the active rules, but Início won't have fh5co-active so it won't be bold/gray */
+    #fh5co-main-menu .fh5co-active > a,
+    #fh5co-main-menu a[aria-current="page"]{ background:#e5e7eb; font-weight:600; }
+
+    /* Search styling (identical to index.html) */
+    .search { position: relative; margin-top: 1.2rem; padding-right:6px; }
+    .search input[type="search"]{
+      width: 100%; padding: 10px 12px 10px 44px; border-radius: 8px; border: 1px solid #d1d5db; font: inherit; background: #fff; color: var(--dark-gray);
+      box-sizing: border-box;
+    }
+    .search button.icon-btn {
+      position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+      background: transparent; border: 0; color: #9CA3AF; padding: 0; display:inline-flex; align-items:center; justify-content:center; cursor:pointer;
+    }
+
+    /* Mobile nav toggle - hidden on desktop, shown only on mobile (match index.html) */
+    #fh5co-nav-toggle {
+      display: none;
+      position: fixed;
+      left: 18px;
+      top: 18px;
+      z-index: 1200;
+      width: 44px;
+      height: 44px;
+      padding: 8px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.97);
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--dark-gray);
+    }
+    #fh5co-nav-toggle svg { width: 22px; height: 16px; display:block; }
+    #fh5co-nav-toggle:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; box-shadow: 0 4px 12px rgba(37,99,235,0.12); }
+
+    .mobile-nav-overlay { display: none; }
+    .mobile-nav-overlay.active { display: block; position: fixed; inset:0; background: rgba(0,0,0,0.44); z-index:1190; opacity:1; pointer-events:auto; }
+
+    /* Main layout (same spacing / size as index.html) */
+    main{ margin-left:280px; transition: margin var(--transition-fast); min-width:0; }
+    @media (max-width:768px){ main{ margin-left:0 } }
+
+    /* keep remaining about page styles (hero, cards, etc.) unchanged */
+    .hero-gradient { background: linear-gradient(135deg,#B91C1C 0%,#7F1D1D 100%); color:white; }
+    .hero { padding:4rem 1rem; text-align:center; }
+    .container{ max-width:var(--max-width); margin:0 auto; padding: 0 1rem; }
+    .card { background:#fff; border-radius:12px; box-shadow:0 6px 18px rgba(0,0,0,0.06); padding:1rem; }
+
+    :focus-visible{ outline:3px solid var(--focus-ring); outline-offset:3px; }
+    button, a { -webkit-tap-highlight-color:transparent; }
+
+    @media (max-width:600px){
+      .hero h1{ font-size:1.8rem; }
+      main{ margin-left:0; padding-top:64px; }
+    }
+
+    img { max-width:100%; height:auto; display:block; }
+
+    .video-modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); align-items:center; justify-content:center; z-index:1400; }
+    .video-modal.active { display:flex; }
+    .video-modal .content { background:#fff; padding:1rem; max-width:900px; width:90%; border-radius:8px; position:relative; }
+    .video-modal .close { background:transparent; border:none; font-size:1.25rem; position:absolute; right:1rem; top:1rem; cursor:pointer; }
+
+    /* Mobile menu slide-in (match index.html) */
+    @media (max-width: 1024px) {
+      #fh5co-nav-toggle { display: inline-flex; }
+      main { margin-left: 0; width: 100%; }
+      #fh5co-aside {
+        position: fixed;
+        left: -100%;
+        top: 0;
+        bottom: 0;
+        width: 75%;
+        max-width: 320px;
+        transition: left 300ms ease;
+        z-index: 1200;
+        box-shadow: 4px 0 20px rgba(0,0,0,0.12);
+        display: block;
+      }
+      #fh5co-aside.open { left: 0; }
+      .mobile-nav-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 1100; display: none; }
+      .mobile-nav-overlay.active { display:block; }
+    }
+
+    /* Footer styles copied from index.html to match exactly */
+    footer { background:#0f1724; color:#d1d5db; padding: 40px 0 18px; }
+    .footer-grid { display:grid; gap:1rem; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); max-width: var(--max-width); margin: 0 auto; padding: 0 1rem; }
+  </style>
+</head>
+<body>
+  <!-- Toggle Celphone Menu (present in DOM but hidden on desktop) -->
+  <button id="fh5co-nav-toggle" class="js-fh5co-nav-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="fh5co-aside" type="button" style="position:fixed;left:18px;top:18px;z-index:1200;background:transparent;border:none;padding:8px;border-radius:8px;">
+    <span class="sr-only">Abrir navegação</span>
+    <svg viewBox="0 0 28 20" aria-hidden="true" focusable="false">
+      <rect width="28" height="2" y="0"></rect>
+      <rect width="28" height="2" y="9"></rect>
+      <rect width="28" height="2" y="18"></rect>
+    </svg>
+  </button>
+
+  <!-- Overlay para quando o menu mobile estiver aberto -->
+  <div id="mobile-nav-overlay" class="mobile-nav-overlay" aria-hidden="true"></div>
+
+  <!-- Sidebar — made identical to index.html -->
+  <aside id="fh5co-aside" aria-label="Navegação principal">
+    <div id="fh5co-logo"><a href="/">ÓTICA HELENA</a></div>
+
+    <nav id="fh5co-main-menu" role="navigation" aria-label="Menu principal">
+      <ul>
+        <!-- Removed fh5co-active so "Início" has no bold / gray background -->
+        <li><a href="index.html">Início</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="about.html">Sobre</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+    </nav>
+
+    <!-- Search (structure and semantics matched to index.html) -->
+    <div class="search" role="search" aria-label="Busca no site">
+      <label class="sr-only" for="sidebar-search-input">Buscar</label>
+      <input id="sidebar-search-input" type="search" placeholder="Busque no site..." aria-label="Buscar no site" />
+      <button id="sidebar-search-icon" class="icon-btn" aria-label="Pesquisar no site" title="Buscar">
+        <i class="fas fa-search" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div style="padding:20px;">
+      <div style="display:flex;gap:.5rem;margin-top:16px;">
+        <a href="https://www.facebook.com/oticahelenaoficial" aria-label="Facebook" style="display:inline-block;width:36px;height:36px;background:#f3f4f6;border-radius:8px;text-align:center;line-height:36px;color:#111"><i class="fab fa-facebook"></i></a>
+        <a href="https://www.instagram.com/oticahelenaoficial/" aria-label="Instagram" style="display:inline-block;width:36px;height:36px;background:#f3f4f6;border-radius:8px;text-align:center;line-height:36px;color:#111"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/5524999118336" aria-label="WhatsApp" style="display:inline-block;width:36px;height:36px;background:#f3f4f6;border-radius:8px;text-align:center;line-height:36px;color:#111"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <main id="fh5co-main" tabindex="-1" role="main">
+    <!-- Breadcrumbs -->
+    <nav class="bg-white border-b border-gray-200 py-3" aria-label="Você está aqui">
+      <div class="container">
+        <ol class="flex items-center space-x-2 text-sm text-gray-600">
+          <li><a href="index.html" class="hover:text-red-700 transition-colors">Início</a></li>
+          <li><i class="fas fa-chevron-right text-xs" aria-hidden="true"></i></li>
+          <li class="text-red-700 font-medium">Sobre Nós</li>
+        </ol>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero hero-gradient py-16">
+      <div class="container">
+        <div class="max-w-4xl mx-auto text-center">
+          <h1 class="text-4xl md:text-5xl font-bold mb-6 text-white">Sobre a Ótica Helena</h1>
+          <p class="text-lg md:text-xl text-red-100 mb-8 leading-relaxed">Desde 2021 em Angra dos Reis, cuidando da sua visão com carinho, profissionalismo e tecnologia de ponta</p>
+
+          <div class="grid md:grid-cols-3 gap-6 mt-12">
+            <div class="text-center">
+              <div class="text-3xl font-bold text-white">3+</div>
+              <div class="text-red-100">Anos de experiência</div>
+            </div>
+            <div class="text-center">
+              <div class="text-3xl font-bold text-white">500+</div>
+              <div class="text-red-100">Clientes satisfeitos</div>
+            </div>
+            <div class="text-center">
+              <div class="text-3xl font-bold text-white">100%</div>
+              <div class="text-red-100">Dedicação ao cliente</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page content (rest unchanged) -->
+    <div class="container px-4 py-12">
+      <!-- Nossa História -->
+      <section class="mb-16">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Nossa História</h2>
+            <p class="text-lg text-gray-700 mb-6 leading-relaxed">
+              A Ótica Helena nasceu em 2021 com o sonho de transformar o cuidado com a saúde ocular em Angra dos Reis.
+              Desde o início, nossa missão tem sido clara: oferecer atendimento humanizado e personalizado,
+              combinando tecnologia de ponta com o carinho que cada cliente merece.
+            </p>
+            <p class="text-gray-700 mb-6 leading-relaxed">
+              Localizada no coração de Angra dos Reis, nossa ótica se tornou referência na região por
+              proporcionar experiências únicas e soluções completas para a saúde visual de toda a família.
+            </p>
+            <div class="flex items-center space-x-4">
+              <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">
+                <i class="fas fa-heart text-red-700" aria-hidden="true"></i>
+              </div>
+              <div>
+                <div class="font-semibold text-gray-900">Atendimento com Amor</div>
+                <div class="text-sm text-gray-600">Cada cliente é único e especial para nós</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative">
+            <img src="search_images/ovJbCjvk1T2s.jpg" alt="Equipe profissional da Ótica Helena" class="w-full rounded-xl shadow-lg" loading="lazy">
+            <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-lg">
+              <div class="text-2xl font-bold text-red-700">2021</div>
+              <div class="text-sm text-gray-600">Fundação</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Nossos Pilares -->
+      <section class="mb-16">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Nossos Pilares</h2>
+          <p class="text-lg text-gray-600 max-w-3xl mx-auto">Os valores que nos guiam e definem quem somos como empresa e como pessoas</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="card text-center">
+            <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6">
+              <i class="fas fa-bullseye text-red-700 text-2xl" aria-hidden="true"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-900 mb-4">Nossa Missão</h3>
+            <p class="text-gray-700 leading-relaxed">Cuidar da sua visão com carinho, profissionalismo e tecnologia de ponta.</p>
+          </div>
+
+          <div class="card text-center">
+            <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6">
+              <i class="fas fa-eye text-red-700 text-2xl" aria-hidden="true"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-900 mb-4">Nossa Visão</h3>
+            <p class="text-gray-700 leading-relaxed">Ser a ótica de referência em Angra dos Reis.</p>
+          </div>
+
+          <div class="card text-center">
+            <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6">
+              <i class="fas fa-gem text-red-700 text-2xl" aria-hidden="true"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-900 mb-4">Nossos Valores</h3>
+            <p class="text-gray-700 leading-relaxed">Humanização, profissionalismo, tecnologia e transparência.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Valores Detalhados -->
+      <section class="mb-16">
+        <div class="card">
+          <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mb-8 text-center">O que nos Move</h3>
+          <div class="grid md:grid-cols-2 gap-8">
+            <div class="flex items-start space-x-4">
+              <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg,#FEF2F2,#FECACA)">
+                <i class="fas fa-users text-red-700" aria-hidden="true"></i>
+              </div>
+              <div>
+                <h4 class="text-xl font-bold text-gray-900 mb-2">Humanização</h4>
+                <p class="text-gray-700">Atendimento personalizado e focado nas necessidades de cada cliente.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start space-x-4">
+              <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg,#FEF2F2,#FECACA)">
+                <i class="fas fa-user-md text-red-700" aria-hidden="true"></i>
+              </div>
+              <div>
+                <h4 class="text-xl font-bold text-gray-900 mb-2">Profissionalismo</h4>
+                <p class="text-gray-700">Equipe especializada e em constante atualização.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start space-x-4">
+              <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg,#FEF2F2,#FECACA)">
+                <i class="fas fa-cogs text-red-700" aria-hidden="true"></i>
+              </div>
+              <div>
+                <h4 class="text-xl font-bold text-gray-900 mb-2">Tecnologia</h4>
+                <p class="text-gray-700">Equipamentos modernos para diagnósticos precisos.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start space-x-4">
+              <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg,#FEF2F2,#FECACA)">
+                <i class="fas fa-handshake text-red-700" aria-hidden="true"></i>
+              </div>
+              <div>
+                <h4 class="text-xl font-bold text-gray-900 mb-2">Transparência</h4>
+                <p class="text-gray-700">Informações claras e honestas sobre produtos e serviços.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Nossa Equipe -->
+      <section class="mb-16">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Nossa Equipe</h2>
+          <p class="text-lg text-gray-600 max-w-3xl mx-auto">Profissionais qualificados e apaixonados por cuidar da sua visão</p>
+        </div>
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <div><img src="search_images/3XRDo1Bssm6l.jpg" alt="Equipe da Ótica Helena" class="w-full rounded-xl shadow-lg" loading="lazy"></div>
+          <div>
+            <h3 class="text-2xl font-bold text-gray-900 mb-6">Especialistas em Saúde Ocular</h3>
+            <p class="text-gray-700 mb-6 leading-relaxed">Nossa equipe é formada por profissionais experientes e dedicados, que estão sempre se atualizando nas últimas tendências de estética e cuidados com a saúde ocular.</p>
+            <div class="space-y-4">
+              <div class="flex items-center space-x-3"><i class="fas fa-check-circle text-red-700" aria-hidden="true"></i><span class="text-gray-700">Atendimento especializado e personalizado</span></div>
+              <div class="flex items-center space-x-3"><i class="fas fa-check-circle text-red-700" aria-hidden="true"></i><span class="text-gray-700">Formação continuada em saúde ocular</span></div>
+              <div class="flex items-center space-x-3"><i class="fas fa-check-circle text-red-700" aria-hidden="true"></i><span class="text-gray-700">Conhecimento das últimas tendências</span></div>
+              <div class="flex items-center space-x-3"><i class="fas fa-check-circle text-red-700" aria-hidden="true"></i><span class="text-gray-700">Compromisso com a satisfação do cliente</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Depoimentos -->
+      <section class="mb-16">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">O que Nossos Clientes Dizem</h2>
+          <p class="text-lg text-gray-600 max-w-3xl mx-auto">A satisfação dos nossos clientes é a nossa maior recompensa</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div class="card">
+            <div class="flex items-center mb-4" aria-hidden="true"><div class="flex text-yellow-400"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div>
+            <p class="text-gray-700 italic mb-4 leading-relaxed">"Atendimento excelente e óculos de ótima qualidade! A equipe é muito atenciosa e me ajudou a escolher a melhor opção. Recomendo a todos!"</p>
+            <div class="flex items-center"><div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center mr-3"><i class="fas fa-user text-red-700" aria-hidden="true"></i></div><div><div class="font-semibold text-gray-900">Maria Silva</div><div class="text-sm text-gray-600">Cliente desde 2022</div></div></div>
+          </div>
+
+          <div class="card">
+            <div class="flex items-center mb-4" aria-hidden="true"><div class="flex text-yellow-400"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div>
+            <p class="text-gray-700 italic mb-4 leading-relaxed">"Profissionais muito atenciosos e me ajudaram a escolher a melhor opção para minha visão. O ambiente é acolhedor e moderno."</p>
+            <div class="flex items-center"><div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center mr-3"><i class="fas fa-user text-red-700" aria-hidden="true"></i></div><div><div class="font-semibold text-gray-900">João Santos</div><div class="text-sm text-gray-600">Cliente desde 2021</div></div></div>
+          </div>
+
+          <div class="card">
+            <div class="flex items-center mb-4" aria-hidden="true"><div class="flex text-yellow-400"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div>
+            <p class="text-gray-700 italic mb-4 leading-relaxed">"Excelente atendimento! Encontrei exatamente o que precisava e o preço foi justo. Voltarei sempre que precisar."</p>
+            <div class="flex itens-center"><div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center mr-3"><i class="fas fa-user text-red-700" aria-hidden="true"></i></div><div><div class="font-semibold text-gray-900">Ana Costa</div><div class="text-sm text-gray-600">Cliente desde 2023</div></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA Final -->
+      <section class="text-center mb-12">
+        <div class="card">
+          <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Pronto para Cuidar da Sua Visão?</h2>
+          <p class="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">Venha conhecer nossa ótica e descubra como podemos ajudar você a enxergar melhor e com mais estilo</p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="contato.html" class="bg-red-700 text-white px-8 py-3 rounded-full font-medium hover:bg-red-800 transition-colors" aria-label="Agende sua consulta">Agendar Consulta</a>
+            <a href="contato.html" class="border-2 border-red-700 text-red-700 px-8 py-3 rounded-full font-medium hover:bg-red-50 transition-colors" aria-label="Ver localização">Ver Localização</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Footer (replaced to match index.html exactly) -->
+    <footer role="contentinfo">
+      <div class="footer-grid">
+        <div>
+          <h4 style="font-family:'Playfair Display',serif;margin:0 0 .5rem">Ótica Helena</h4>
+          <p style="margin:0;color:var(--muted)">Cuidando da sua visão com carinho e profissionalismo.</p>
+          <div style="display:flex;gap:.5rem;margin-top:.75rem">
+            <a href="https://www.facebook.com/oticahelenaoficial" aria-label="Facebook" target="_blank" rel="noopener noreferrer" style="color:inherit"><i class="fab fa-facebook" aria-hidden="true"></i></a>
+            <a href="https://www.instagram.com/oticahelenaoficial/" aria-label="Instagram" target="_blank" rel="noopener noreferrer" style="color:inherit"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+            <a href="https://wa.me/5524999118336" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer" style="color:inherit"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 style="font-family:'Playfair Display',serif;margin:0 0 .5rem">Contato</h4>
+          <p style="margin:0;color:var(--muted)">Rua Coronel Carvalho, 177 - Centro, Angra dos Reis - RJ</p>
+          <p style="margin:0;color:var(--muted)"><a href="tel:+552433671012" style="color:inherit">+55 24 3367-1012</a></p>
+          <p style="margin:0;color:var(--muted)"><a href="mailto:contato@oticahelena.com.br" style="color:inherit">contato@oticahelena.com.br</a></p>
+        </div>
+
+        <div>
+          <h4 style="font-family:'Playfair Display',serif;margin:0 0 .5rem">Horário</h4>
+          <p style="margin:0;color:var(--muted)">Seg — Sex: 9h às 18h</p>
+          <p style="margin:0;color:var(--muted)">Sáb: 9h às 13h</p>
+          <p style="margin:0;color:var(--muted)">Dom: Fechado</p>
+        </div>
+      </div>
+
+      <div style="text-align:center;padding-top:14px;color:var(--muted)">© <span id="copyright-year"></span> Ótica Helena</div>
+    </footer>
+  </main>
+
+  <!-- Video modal -->
+  <div id="videoModal" class="video-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Vídeo institucional">
+    <div class="content" role="document">
+      <button class="close" aria-label="Fechar vídeo" type="button">✕</button>
+      <video controls id="videoPlayer" preload="none" style="width:100%;max-height:70vh;">Seu navegador não suporta o elemento <code>video</code>.</video>
+    </div>
+  </div>
+
+  <!-- WhatsApp floater -->
+  <button id="wh-floater" aria-label="WhatsApp" type="button" style="position:fixed;right:20px;bottom:20px;background:#25D366;color:#fff;border:none;border-radius:50%;width:56px;height:56px;display:flex;align-items:center;justify-content:center;z-index:1000">
+    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+  </button>
+
+  <script>
+    // Set copyright year
+    (function(){
+      const el = document.getElementById('copyright-year');
+      if (el) el.textContent = new Date().getFullYear();
+    })();
+  </script>
+
+  <!-- Mobile interface improvements: toggle with aria-hidden and focus handling + hero height (copied from index.html) -->
+  <script>
+  (function(){
+    const toggle = document.getElementById('fh5co-nav-toggle');
+    const aside = document.getElementById('fh5co-aside');
+    const overlay = document.getElementById('mobile-nav-overlay');
+
+    if(toggle && aside){
+      aside.setAttribute('aria-hidden', 'true');
+      toggle.setAttribute('aria-expanded','false');
+
+      function openMenu(){
+        aside.classList.add('open');
+        aside.setAttribute('aria-hidden','false');
+        toggle.setAttribute('aria-expanded','true');
+        overlay.classList.add('active');
+        overlay.setAttribute('aria-hidden','false');
+        document.body.style.overflow = 'hidden';
+        const firstLink = aside.querySelector('a[href], button:not([disabled])');
+        if(firstLink) firstLink.focus();
+      }
+      function closeMenu(returnFocus = true){
+        aside.classList.remove('open');
+        aside.setAttribute('aria-hidden','true');
+        toggle.setAttribute('aria-expanded','false');
+        overlay.classList.remove('active');
+        overlay.setAttribute('aria-hidden','true');
+        document.body.style.overflow = '';
+        if(returnFocus) toggle.focus();
+      }
+
+      toggle.addEventListener('click', function(e){
+        e.preventDefault();
+        if(aside.classList.contains('open')) closeMenu();
+        else openMenu();
+      });
+
+      overlay && overlay.addEventListener('click', function(){ closeMenu(); });
+
+      document.addEventListener('keydown', function(e){
+        if(e.key === 'Escape' && aside.classList.contains('open')) closeMenu();
+      });
+
+      aside.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', function(){
+          if(window.innerWidth <= 1024) closeMenu();
+        });
+      });
+    }
+
+    function setHeroHeight(){
+      const slides = document.querySelectorAll('.carousel-slide, .flexslider .slides li');
+      const vh = window.innerHeight;
+      slides.forEach(s => {
+        if(window.innerWidth > 768){
+          s.style.height = vh + 'px';
+        } else {
+          s.style.height = 'auto';
+          s.style.minHeight = '60vh';
+        }
+      });
+    }
+    window.addEventListener('resize', setHeroHeight);
+    document.addEventListener('DOMContentLoaded', setHeroHeight);
+  })();
+  </script>
+
+  <script>
+    // Search behavior: try local site search pages or fallback to Google site search
+    (function(){
+      const input = document.getElementById('sidebar-search-input');
+      const icon = document.getElementById('sidebar-search-icon');
+      if(!input) return;
+
+      async function doSearch(q){
+        if(!q) return;
+        q = q.trim();
+        if(!q) return;
+
+        const candidates = ['/search.html','/buscar.html','/blog.html'];
+        for (const p of candidates){
+          try {
+            const res = await fetch(p, { method: 'HEAD' });
+            if (res && (res.status === 200 || res.status === 204)) {
+              const sep = p.includes('?') ? '&' : '?';
+              window.location.href = `${p}${sep}q=${encodeURIComponent(q)}`;
+              return;
+            }
+          } catch(e){}
+        }
+
+        const site = window.location.hostname || 'oticahelena.com.br';
+        window.location.href = `https://www.google.com/search?q=site:${site}+${encodeURIComponent(q)}`;
+      }
+
+      input.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); doSearch(input.value); }});
+      if (icon) {
+        icon.addEventListener('click', function(e){ e.preventDefault(); doSearch(input.value); });
+        icon.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); doSearch(input.value); }});
+      }
+    })();
+  </script>
+
+  <script>
+    // Video modal open/close with basic accessibility & focus handling
+    (function(){
+      const modal = document.getElementById('videoModal');
+      const player = document.getElementById('videoPlayer');
+      const closeBtn = modal && modal.querySelector('.close');
+
+      if(!modal || !player) return;
+
+      function openVideo(src){
+        if(!src) return;
+        while(player.firstChild) player.removeChild(player.firstChild);
+        const s = document.createElement('source'); s.src = src; s.type = 'video/mp4';
+        player.appendChild(s);
+        try{ player.load(); player.play(); }catch(e){}
+        modal.classList.add('active');
+        modal.setAttribute('aria-hidden','false');
+        document.body.style.overflow = 'hidden';
+        closeBtn && closeBtn.focus();
+      }
+      function closeVideo(){
+        modal.classList.remove('active');
+        modal.setAttribute('aria-hidden','true');
+        try{ player.pause(); player.currentTime = 0; while(player.firstChild) player.removeChild(player.firstChild); }catch(e){}
+        document.body.style.overflow = '';
+      }
+
+      document.addEventListener('click', function(e){
+        const btn = e.target.closest && e.target.closest('[data-video]');
+        if (!btn) return;
+        const src = btn.getAttribute('data-video');
+        if (src){ e.preventDefault(); openVideo(src); }
+      });
+
+      if (closeBtn) closeBtn.addEventListener('click', closeVideo);
+      modal.addEventListener('click', function(e){ if (e.target === modal) closeVideo(); });
+      document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && modal.classList.contains('active')) closeVideo(); });
+    })();
+  </script>
+
+  <script>
+    // WhatsApp floater behavior
+    (function(){
+      const floater = document.getElementById('wh-floater');
+      const PHONE = '5524999118336';
+      if(!floater) return;
+      floater.addEventListener('click', function(){
+        const text = encodeURIComponent('Olá! Gostaria de mais informações.');
+        const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry/i.test(navigator.userAgent);
+        if(isMobile) window.location.href = `https://wa.me/${PHONE}?text=${text}`;
+        else window.open(`https://web.whatsapp.com/send?phone=${PHONE}&text=${text}`, '_blank', 'noopener,noreferrer');
+      });
+    })();
+  </script>
+</body>
+</html>

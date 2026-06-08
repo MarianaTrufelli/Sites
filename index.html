@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ótica Helena - Angra dos Reis | Atendimento Humanizado e Profissional</title>
+  <meta name="description" content="Ótica Helena em Angra dos Reis. Atendimento humanizado, tecnologia de ponta e as melhores soluções para sua saúde ocular." />
+  <meta name="keywords" content="ótica, óculos, lentes, exames de vista, Angra dos Reis, Varilux, saúde ocular" />
+  <link rel="canonical" href="https://www.oticahelena.com.br" />
+  <meta property="og:site_name" content="Ótica Helena" />
+  <meta property="og:title" content="Ótica Helena - Atendimento Humanizado e Profissional" />
+  <meta property="og:description" content="Ótica Helena em Angra dos Reis. Atendimento humanizado, tecnologia de ponta e as melhores soluções para sua saúde ocular." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.oticahelena.com.br" />
+  <meta property="og:image" content="https://www.oticahelena.com.br/images/logo-social.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.oticahelena.com.br/images/logo-social.png" />
+
+  <!-- Preload hero images -->
+  <link rel="preload" as="image" href="/images/8.png">
+  <link rel="preload" as="image" href="/images/13.jpg">
+  <link rel="preload" as="image" href="/images/4.png">
+  <link rel="preload" as="image" href="/images/1.png">
+  <link rel="preload" as="image" href="/images/6.png">
+  <link rel="preload" as="image" href="/images/3.jpg">
+
+  <!-- Fonts, Tailwind (utility) and FontAwesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    :root{
+      --primary-red:#C1121F;
+      --dark-gray:#333333;
+      --light-gray:#f8f9fa;
+      --pure-white:#ffffff;
+      --woodz-border:#e0e0e0;
+    }
+
+    /* screen-reader only helper */
+    .sr-only{
+      position: absolute !important;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0);
+      white-space: nowrap; border: 0;
+    }
+
+    /* Base */
+    body{font-family:'Montserrat',sans-serif;color:var(--dark-gray);margin:0;background:var(--pure-white);-webkit-font-smoothing:antialiased}
+    a{color:var(--primary-red);text-decoration:none}
+
+    /* Sidebar (matched to blog.html) */
+    #fh5co-aside{
+      width:280px;
+      position:fixed;
+      left:0;
+      top:0;
+      bottom:0;
+      background:var(--pure-white);
+      border-right:1px solid var(--woodz-border);
+      padding:40px 18px;
+      z-index:1200;
+      overflow-y:auto;
+      -webkit-overflow-scrolling: touch;
+      transition: left .32s cubic-bezier(.39,.58,.57,1);
+    }
+
+    #fh5co-logo{ margin:0 0 24px 6px; }
+    #fh5co-logo a{ color:var(--dark-gray); text-transform:uppercase; font-family:'Playfair Display',serif; font-size:1.6rem; font-weight:600; display:inline-block; text-decoration:none;}
+
+    #fh5co-main-menu{ padding: 0; margin: 0 0 1rem 0; list-style: none; }
+    #fh5co-main-menu ul{ margin:0; padding:0; list-style:none; }
+    #fh5co-main-menu li{ margin:0 0 6px 0; }
+    #fh5co-main-menu a{ display:block; padding:10px 12px; color:var(--dark-gray); border-radius:8px; font-family:'Montserrat',sans-serif; text-decoration:none; transition: background .2s ease, color .2s ease; }
+    #fh5co-main-menu a:hover,
+    #fh5co-main-menu a:focus,
+    #fh5co-main-menu a:focus-visible { background: var(--light-gray); color: var(--primary-red); outline: none; }
+    #fh5co-main-menu .fh5co-active > a,
+    #fh5co-main-menu a[aria-current="page"]{ background:#e5e7eb; font-weight:600; }
+
+    /* Search styling (identical to blog.html) */
+    .search { position: relative; margin-top: 1.2rem; padding-right:6px; }
+    .search input[type="search"]{
+      width: 100%; padding: 10px 12px 10px 44px; border-radius: 8px; border: 1px solid #d1d5db; font: inherit; background: #fff; color: var(--dark-gray);
+      box-sizing: border-box;
+    }
+    .search button.icon-btn {
+      position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+      background: transparent; border: 0; color: #9CA3AF; padding: 0; display:inline-flex; align-items:center; justify-content:center; cursor:pointer;
+    }
+
+    /* Mobile nav toggle (match blog.html) */
+    #fh5co-nav-toggle {
+      display: none;
+      position: fixed;
+      left: 18px;
+      top: 18px;
+      z-index: 1305;
+      width: 44px;
+      height: 44px;
+      padding: 8px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.97);
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--dark-gray);
+    }
+    #fh5co-nav-toggle svg { width: 22px; height: 16px; display:block; }
+    #fh5co-nav-toggle:focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; box-shadow: 0 4px 12px rgba(37,99,235,0.12); }
+
+    .mobile-nav-overlay { display: none; }
+    .mobile-nav-overlay.active { display: block; position: fixed; inset:0; background: rgba(0,0,0,0.44); z-index:1190; opacity:1; pointer-events:auto; }
+
+    /* Main layout */
+    #fh5co-main{ margin-left:280px; }
+    @media (max-width:768px){ #fh5co-main{ margin-left:0 } }
+
+    /* Rest of page styles (kept from original index.html) */
+    .carousel-container{ position:relative; overflow:hidden; }
+    .carousel-slide{ display:none; height:100vh; background-size:cover; background-position:center; position:relative }
+    .carousel-slide.active{ display:block }
+    .hero-overlay{ position:absolute; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; padding:0 1rem; box-sizing:border-box }
+    .hero-title{ color:#fff; text-align:center }
+    .hero-title h1{ font-family:'Playfair Display',serif; font-size:2.8rem; margin:0 }
+    .hero-title p{ margin-top:.75rem; color:#fff }
+    .btn-hero{ display:inline-flex; gap:.5rem; align-items:center; padding:.6rem 1rem; border-radius:999px; cursor:pointer; font-weight:600; border:none }
+    .btn-hero.solid{ background:#fff; color:var(--primary-red) }
+    .btn-hero.ghost{ background:transparent; color:#fff; border:2px solid #fff }
+
+    .container{ max-width:1200px; margin:0 auto; padding:0 1rem }
+    section{ padding:3.5rem 0 }
+
+    .blog-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1rem }
+    .blog-card{ background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 6px 18px rgba(0,0,0,0.06); transition:transform .18s ease }
+    .blog-card:hover{ transform:translateY(-6px) }
+    .blog-card img{ width:100%; height:180px; object-fit:cover; display:block }
+    .blog-card .meta{ padding:14px }
+    .blog-card h3{ margin:0 0 .5rem; font-size:1.05rem }
+    .blog-card p{ margin:0; color:#6b7280; font-size:.93rem }
+
+    .service-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1rem }
+    .service-card{ background:#fff; padding:1.25rem; border-radius:12px; box-shadow:0 6px 16px rgba(0,0,0,0.04) }
+    .featured-varilux{ background:linear-gradient(90deg,#b91c1c,#ef4444); padding:2rem; border-radius:12px; color:#fff }
+    .stats-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:0.75rem }
+
+    .instagram-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:16px }
+    .instagram-item{ background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 8px 20px rgba(0,0,0,0.06) }
+    .instagram-item img{ width:100%; height:200px; object-fit:cover }
+    .inst-overlay{ padding:12px; display:flex; justify-content:space-between; align-items:center; color:#6b7280 }
+
+    .video-modal{ display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:9999; align-items:center; justify-content:center }
+    .video-modal.active{ display:flex }
+    .video-modal .content{ width:95%; max-width:900px; background:#000; border-radius:8px; position:relative; padding-top:56.25% }
+    .video-modal video{ position:absolute; left:0; top:0; width:100%; height:100%; border-radius:8px }
+    .video-modal .close{ position:absolute; right:-12px; top:-12px; background:#fff; border-radius:50%; width:38px; height:38px; border:none; cursor:pointer }
+
+    footer{ background:#0f1724; color:#d1d5db; padding:48px 0; margin-top:24px }
+    footer a{ color:inherit }
+    @media (max-width:1024px){ .hero-title h1{font-size:2.2rem} .blog-card img{ height:160px } .instagram-item img{ height:160px } }
+
+    /* Mobile menu slide-in */
+    #fh5co-nav-toggle { display: none; }
+    @media (max-width: 1024px) {
+      #fh5co-nav-toggle { display: block; }
+      #fh5co-main { margin-left: 0 !important; }
+      #fh5co-aside {
+        position: fixed;
+        left: -100%;
+        top: 0;
+        bottom: 0;
+        width: 75%;
+        max-width: 320px;
+        transition: left 300ms ease;
+        z-index: 1200;
+        box-shadow: 4px 0 20px rgba(0,0,0,0.12);
+        display: block;
+      }
+      #fh5co-aside.open { left: 0; }
+      .mobile-nav-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 1100; display: none; }
+      .mobile-nav-overlay.active { display:block; }
+      #fh5co-main { margin-left: 0 !important; width: 100% !important; }
+      .footer-premium, .footer-container { margin-left: 0 !important; }
+      .carousel-slide { height: auto !important; min-height: 60vh; }
+      .flexslider .slides li { height: auto; min-height: 60vh; }
+      .hero-title h1 { font-size: 2rem !important; }
+      .hero-title p { font-size: 1rem !important; }
+      .btn-hero, .btn-primary { padding: .9rem 1.1rem; font-size: 1rem; border-radius: 12px; }
+      .video-modal .content { width: 100%; height: 100%; max-width: none; padding-top: 0; border-radius: 0; }
+      .video-modal video { position:static; width:100%; height:100vh; object-fit:contain; border-radius:0; }
+      #wh-floater { right:14px; bottom:14px; }
+    }
+  </style>
+</head>
+<body>
+<!-- Toggle Celphone Menu -->
+<button id="fh5co-nav-toggle" class="js-fh5co-nav-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="fh5co-aside" type="button" style="position:fixed;left:18px;top:18px;z-index:1200;background:transparent;border:none;padding:8px;border-radius:8px;">
+  <span class="sr-only">Abrir navegação</span>
+  <svg width="28" height="20" viewBox="0 0 28 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect width="28" height="2" y="0" fill="#111"/>
+    <rect width="28" height="2" y="9" fill="#111"/>
+    <rect width="28" height="2" y="18" fill="#111"/>
+  </svg>
+</button>
+
+<!-- Overlay para quando o menu mobile estiver aberto -->
+<div id="mobile-nav-overlay" class="mobile-nav-overlay" aria-hidden="true"></div>
+
+  <!-- Sidebar -->
+  <aside id="fh5co-aside" aria-label="Navegação principal">
+    <div id="fh5co-logo"><a href="/">ÓTICA HELENA</a></div>
+
+    <nav id="fh5co-main-menu" role="navigation">
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="about.html">Sobre</a></li>
+        <li><a href="contact.html">Contato</a></li>
+      </ul>
+    </nav>
+
+    <!-- Search (structure and semantics matched to blog.html) -->
+    <div class="search" role="search" aria-label="Busca no site">
+      <label class="sr-only" for="sidebar-search-input">Buscar</label>
+      <input id="sidebar-search-input" type="search" placeholder="Busque no site..." aria-label="Buscar no site" />
+      <button id="sidebar-search-icon" class="icon-btn" aria-label="Pesquisar no site" title="Buscar">
+        <i class="fas fa-search" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div style="padding:20px;">
+      <div style="display:flex;gap:.5rem;margin-top:16px;">
+        <a href="https://www.facebook.com/oticahelenaoficial" aria-label="Facebook" style="display:inline-block;width:36px;height:36px;background:#f3f4f6;border-radius:8px;text-align:center;line-height:36px;color:#111"><i class="fab fa-facebook"></i></a>
+        <a href="https://www.instagram.com/oticahelenaoficial/" aria-label="Instagram" style="display:inline-block;width:36px;height:36px;background:#f3f4f6;border-radius:8px;text-align:center;line-height:36px;color:#111"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/5524999118336" aria-label="WhatsApp" style="display:inline-block;width:36px;height:36px;background:#f3f4f6;border-radius:8px;text-align:center;line-height:36px;color:#111"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <main id="fh5co-main" style="margin-left:280px;">
+
+    <!-- HERO / Carousel -->
+    <section id="fh5co-hero" class="js-fullheight">
+      <div class="carousel-container">
+        <div class="carousel-slide active" style="background-image:url('/images/8.png');" aria-label="Ótica Helena - Atendimento Humanizado">
+          <div class="hero-overlay">
+            <div class="hero-title">
+              <h1>Ótica Helena</h1>
+              <p>Atendimento Humanizado</p>
+              <div style="margin-top:1rem;">
+                <button class="btn-hero solid btn-demo" data-video="video/video1.mp4" aria-haspopup="dialog"><i class="fas fa-video" aria-hidden="true"></i> Novidades</button>
+                <button class="btn-hero ghost btn-mapa" data-video="video/video-mapa.mp4" aria-haspopup="dialog" style="margin-left:.6rem"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Mapa</button>
+                <a href="about.html" class="btn-hero ghost" style="margin-left:.6rem;text-decoration:none;">Sobre nós</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-slide" style="background-image:url('/images/13.jpg');" aria-label="Ótica Helena - Amor e Carinho">
+          <div class="hero-overlay">
+            <div class="hero-title">
+              <h1>Ótica Helena</h1>
+              <p>Amor e Carinho: Visite-nos e veja a diferença</p>
+              <div style="margin-top:1rem;">
+                <button class="btn-hero solid btn-demo" data-video="video/video1.mp4"><i class="fas fa-video" aria-hidden="true"></i> Novidades</button>
+                <a href="about.html" class="btn-hero ghost" style="margin-left:.6rem;text-decoration:none;">Sobre nós</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-slide" style="background-image:url('/images/4.png');" aria-label="Profissionalismo">
+          <div class="hero-overlay"><div class="hero-title"><h1>Profissionalismo</h1><p>Equipe altamente qualificada</p></div></div>
+        </div>
+
+        <div class="carousel-slide" style="background-image:url('/images/1.png');" aria-label="Tecnologia">
+          <div class="hero-overlay"><div class="hero-title"><h1>Tecnologia</h1><p>Equipamentos de última geração</p></div></div>
+        </div>
+
+        <div class="carousel-slide" style="background-image:url('/images/6.png');" aria-label="Excelência">
+          <div class="hero-overlay"><div class="hero-title"><h1>Excelência</h1><p>Em cuidados visuais</p></div></div>
+        </div>
+
+        <div class="carousel-slide" style="background-image:url('/images/3.jpg');" aria-label="Sua visão em boas mãos">
+          <div class="hero-overlay"><div class="hero-title"><h1>Sua visão em boas mãos</h1></div></div>
+        </div>
+
+        <!-- controls -->
+        <button id="hero-prev" aria-label="Anterior" style="position:absolute;left:18px;top:50%;transform:translateY(-50%);z:10;background:rgba(255,255,255,0.2);border-radius:999px;padding:10px;color:#fff;border:none;">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <button id="hero-next" aria-label="Próximo" style="position:absolute;right:18px;top:50%;transform:translateY(-50%);z:10;background:rgba(255,255,255,0.2);border-radius:999px;padding:10px;color:#fff;border:none;">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- Blog section (styled like Instagram grid but with blog metadata) -->
+    <section id="blog" class="py-16 bg-white">
+      <div class="container">
+        <div class="text-center mb-8">
+          <h2 class="text-4xl font-bold text-gray-900 mb-4">Saúde dos Olhos</h2>
+          <p class="text-xl text-gray-600">Dicas, novidades e informações para cuidar melhor da sua visão.</p>
+          <p class="text-gray-600 mt-2">Últimos artigos • <span id="blog-count">4</span> posts</p>
+        </div>
+
+        <div class="blog-grid">
+          <article class="blog-card">
+            <a href="artigo1.html"><img src="images/saudeolhos.png" alt="Cuidados visuais" loading="lazy"></a>
+            <div class="meta">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+                <span class="by">by Ótica</span>
+                <time datetime="2024-08-01" style="color:#9CA3AF;font-size:.85rem">Ago 2024</time>
+              </div>
+              <h3><a href="artigo1.html" style="color:inherit;text-decoration:none">Cuidados Visuais</a></h3>
+              <p>Dicas essenciais para manter sua saúde ocular no dia a dia — hábitos simples que fazem diferença.</p>
+              <div style="margin-top:8px"><a href="artigo1.html" style="color:var(--primary-red);font-weight:600">Leia Mais <i class="fas fa-arrow-right" style="margin-left:6px"></i></a></div>
+            </div>
+          </article>
+
+          <article class="blog-card">
+            <a href="artigo5.html"><img src="images/Varilux.jpg" alt="Varilux" loading="lazy"></a>
+            <div class="meta">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+                <span class="by">by Ótica</span>
+                <time datetime="2024-06-15" style="color:#9CA3AF;font-size:.85rem">Jun 2024</time>
+              </div>
+              <h3><a href="artigo5.html" style="color:inherit;text-decoration:none">As melhores lentes: Varilux</a></h3>
+              <p>Entenda as vantagens das lentes progressivas Varilux e como elas podem melhorar sua visão.</p>
+              <div style="margin-top:8px"><a href="artigo5.html" style="color:var(--primary-red);font-weight:600">Leia Mais <i class="fas fa-arrow-right" style="margin-left:6px"></i></a></div>
+            </div>
+          </article>
+
+          <article class="blog-card">
+            <a href="artigo3.html"><img src="images/tecnologia.png" alt="Tendências Ópticas" loading="lazy"></a>
+            <div class="meta">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+                <span class="by">by Ótica</span>
+                <time datetime="2024-05-20" style="color:#9CA3AF;font-size:.85rem">Mai 2024</time>
+              </div>
+              <h3><a href="artigo3.html" style="color:inherit;text-decoration:none">Tendências Ópticas</a></h3>
+              <p>Novidades e inovações em armações, lentes e tecnologia ótica que estão em alta.</p>
+              <div style="margin-top:8px"><a href="artigo3.html" style="color:var(--primary-red);font-weight:600">Leia Mais <i class="fas fa-arrow-right" style="margin-left:6px"></i></a></div>
+            </div>
+          </article>
+
+          <article class="blog-card">
+            <a href="artigo4.html"><img src="images/oftalmo.png" alt="Exames Regulares" loading="lazy"></a>
+            <div class="meta">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+                <span class="by">by Ótica</span>
+                <time datetime="2024-04-10" style="color:#9CA3AF;font-size:.85rem">Abr 2024</time>
+              </div>
+              <h3><a href="artigo4.html" style="color:inherit;text-decoration:none">Exames Regulares</a></h3>
+              <p>Por que exames oftalmológicos periódicos são importantes e quando realizá-los.</p>
+              <div style="margin-top:8px"><a href="artigo4.html" style="color:var(--primary-red);font-weight:600">Leia Mais <i class="fas fa-arrow-right" style="margin-left:6px"></i></a></div>
+            </div>
+          </article>
+        </div>
+
+        <div style="text-align:center;margin-top:24px">
+          <a href="blog.html" class="px-6 py-2 rounded-full" style="background:var(--primary-red);color:#fff;font-weight:600;text-decoration:none">Ver todos os artigos</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- (rest of page unchanged) -->
+
+    <section id="servicos" class="py-16 bg-gray-50">
+      <div class="container">
+        <div style="text-align:center;margin-bottom:2rem">
+          <h2 style="font-size:1.75rem;font-weight:700">Nossos Serviços</h2>
+          <p style="color:#6b7280">Exames, armações, lentes e atendimento especializado.</p>
+        </div>
+        <div class="service-grid">
+          <div class="service-card">
+            <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.5rem"><div style="width:44px;height:44px;border-radius:8px;background:#fee2e2;display:flex;align-items:center;justify-content:center"><i class="fas fa-eye" style="color:#b91c1c"></i></div><h3 style="margin:0">Exames de Vista</h3></div>
+            <p style="color:#6b7280">Exames completos com equipamentos modernos para diagnósticos precisos.</p>
+          </div>
+          <div class="service-card">
+            <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.5rem"><div style="width:44px;height:44px;border-radius:8px;background:#fee2e2;display:flex;align-items:center;justify-content:center"><i class="fas fa-glasses" style="color:#b91c1c"></i></div><h3 style="margin:0">Óculos de Grau</h3></div>
+            <p style="color:#6b7280">Armações, lentes Varilux e tratamentos antirreflexo.</p>
+          </div>
+          <div class="service-card">
+            <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.5rem"><div style="width:44px;height:44px;border-radius:8px;background:#fee2e2;display:flex;align-items:center;justify-content:center"><i class="fas fa-sun" style="color:#b91c1c"></i></div><h3 style="margin:0">Óculos de Sol</h3></div>
+            <p style="color:#6b7280">Proteção UV400, lentes polarizadas e marcas renomadas.</p>
+          </div>
+          <div class="service-card">
+            <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.5rem"><div style="width:44px;height:44px;border-radius:8px;background:#fee2e2;display:flex;align-items:center;justify-content:center"><i class="fas fa-user-check" style="color:#b91c1c"></i></div><h3 style="margin:0">Lentes de Contato</h3></div>
+            <p style="color:#6b7280">Adaptação e acompanhamento profissional para lentes de contato.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-12 bg-white">
+      <div class="container">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem;align-items:center">
+          <div class="featured-varilux">
+            <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem">
+              <div style="background:rgba(255,255,255,0.12);padding:.5rem;border-radius:.5rem"><i class="fas fa-glasses" style="font-size:1.4rem"></i></div>
+              <div>
+                <h3 style="margin:0;font-size:1.4rem">Certificada Varilux</h3>
+                <p style="margin:0.25rem 0 0;color:rgba(255,255,255,0.9)">Especialistas em lentes progressivas</p>
+              </div>
+            </div>
+            <p style="color:rgba(255,255,255,0.95)">Somos uma ótica certificada Varilux em Angra dos Reis, oferecendo as melhores lentes progressivas do mercado com adaptação garantida.</p>
+            <div style="margin-top:12px"><button style="background:#fff;color:var(--primary-red);padding:.5rem .9rem;border-radius:999px;border:none;font-weight:600">Saiba Mais sobre Varilux</button></div>
+          </div>
+
+          <div style="background:#fff;padding:1.25rem;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,0.04)">
+            <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem">
+              <div style="background:#fee2e2;padding:.5rem;border-radius:.5rem"><i class="fas fa-users" style="color:#b91c1c"></i></div>
+              <div>
+                <h3 style="margin:0;font-size:1.25rem">Atendimento Especializado</h3>
+                <p style="margin:0;color:#6b7280">Equipe qualificada e atualizada</p>
+              </div>
+            </div>
+            <p style="color:#6b7280">Nossa equipe está sempre atualizada nas últimas tendências de estética e cuidados com a saúde ocular, garantindo o melhor atendimento para você.</p>
+            <div class="stats-grid" style="margin-top:12px">
+              <div style="background:#f8fafc;padding:1rem;border-radius:8px;text-align:center">
+                <div style="font-size:1.5rem;font-weight:700;color:#b91c1c">14</div>
+                <div style="font-size:.9rem;color:#6b7280">Avaliações 5 estrelas</div>
+              </div>
+              <div style="background:#f8fafc;padding:1rem;border-radius:8px;text-align:center">
+                <div style="font-size:1.5rem;font-weight:700;color:#b91c1c">100%</div>
+                <div style="font-size:.9rem;color:#6b7280">Clientes satisfeitos</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align:center;margin-top:1.5rem">
+          <div style="display:inline-block;background:var(--primary-red);color:#fff;padding:1.25rem;border-radius:12px">
+            <h3 style="margin:0 0 .5rem;font-size:1.25rem">Pronto para cuidar da sua visão?</h3>
+            <p style="margin:0 0 .75rem;color:rgba(255,255,255,0.9)">Agende sua consulta e descubra como podemos ajudar você a enxergar melhor.</p>
+            <a href="contato.html" style="background:#fff;color:var(--primary-red);padding:.6rem 1rem;border-radius:999px;font-weight:700;text-decoration:none">Agendar Consulta Agora</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews, instagram feed and footer follow (unchanged) -->
+
+    <section class="py-12 bg-white" aria-label="Depoimentos de clientes">
+      <div class="container">
+        <div style="text-align:center;margin-bottom:1.75rem">
+          <h2 style="font-size:1.75rem;font-weight:700">O que nossos clientes dizem</h2>
+          <p style="color:#6b7280">Mais de 14 avaliações 5 estrelas no Google. Veja o que nossos clientes falam sobre nosso atendimento.</p>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem">
+          <div style="background:#f8fafc;padding:1.25rem;border-radius:12px">
+            <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.5rem">
+              <div style="background:#fee2e2;width:44px;height:44px;border-radius:999px;display:flex;align-items:center;justify-content:center"><strong style="color:#b91c1c">GH</strong></div>
+              <div>
+                <div style="font-weight:700">Gleice Hellen</div>
+                <div style="font-size:.85rem;color:#9CA3AF">1 ano atrás</div>
+              </div>
+            </div>
+            <p style="font-style:italic;color:#374151">"Ótimo atendimento, todos muito atenciosos, muito bem localizado! Parabéns"</p>
+          </div>
+
+          <div style="background:#f8fafc;padding:1.25rem;border-radius:12px">
+            <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.5rem">
+              <div style="background:#fee2e2;width:44px;height:44px;border-radius:999px;display:flex;align-items:center;justify-content:center"><strong style="color:#b91c1c">AS</strong></div>
+              <div>
+                <div style="font-weight:700">Anna Santos</div>
+                <div style="font-size:.85rem;color:#9CA3AF">2 meses atrás</div>
+              </div>
+            </div>
+            <p style="font-style:italic;color:#374151">"Excelente Atendimento! Muita variedade de Armação."</p>
+          </div>
+
+          <div style="background:#f8fafc;padding:1.25rem;border-radius:12px">
+            <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.5rem">
+              <div style="background:#fee2e2;width:44px;height:44px;border-radius:999px;display:flex;align-items:center;justify-content:center"><strong style="color:#b91c1c">AN</strong></div>
+              <div>
+                <div style="font-weight:700">Abraão Nogueira</div>
+                <div style="font-size:.85rem;color:#9CA3AF">2 meses atrás</div>
+              </div>
+            </div>
+            <p style="font-style:italic;color:#374151">"Se você quer ser atendido com paciência e amor, não tem ótica como esta!"</p>
+          </div>
+        </div>
+
+        <div style="text-align:center;margin-top:1rem"><a href="#" style="background:var(--primary-red);color:#fff;padding:.6rem 1rem;border-radius:999px;text-decoration:none">Avaliar no Google</a></div>
+      </div>
+    </section>
+
+    <section class="py-20 bg-gray-50">
+      <div class="container">
+        <div class="text-center mb-8">
+          <h2 class="text-4xl font-bold text-gray-900 mb-4">Siga-nos no Instagram</h2>
+          <p class="text-xl text-gray-600">Acompanhe nossas novidades, dicas de cuidados visuais e os bastidores da Ótica Helena.</p>
+          <p class="text-gray-600 mt-2">298 Posts • 1.1K Seguidores</p>
+        </div>
+
+        <div id="instagram-grid" class="instagram-grid" aria-live="polite"></div>
+
+        <div style="text-align:center;margin-top:16px">
+          <a href="https://www.instagram.com/oticahelenaoficial/" target="_blank" style="background:linear-gradient(90deg,#7c3aed,#ec4899);color:#fff;padding:.75rem 1.25rem;border-radius:999px;text-decoration:none;display:inline-block;font-weight:600">
+            <i class="fab fa-instagram" style="margin-right:.5rem"></i> Seguir @oticahelenaoficial
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem">
+        <div>
+          <h4 style="font-family:'Playfair Display',serif;margin-bottom:.5rem">Ótica Helena</h4>
+          <p style="color:#9CA3AF;margin:0 0 .75rem">Cuidando da sua visão com carinho e profissionalismo desde 2021.</p>
+          <div style="display:flex;gap:.5rem">
+            <a href="https://www.facebook.com/oticahelenaoficial" aria-label="Facebook" style="color:#d1d5db"><i class="fab fa-facebook"></i></a>
+            <a href="https://www.instagram.com/oticahelenaoficial/" aria-label="Instagram" style="color:#d1d5db"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/5524999118336" aria-label="WhatsApp" style="color:#d1d5db"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 style="font-family:'Playfair Display',serif;margin-bottom:.5rem">Contato</h4>
+          <p style="color:#9CA3AF;margin:0 0 .5rem">Rua Coronel Carvalho, 177 - Centro, Angra dos Reis - RJ</p>
+          <p style="color:#9CA3AF;margin:0 0 .5rem"><a href="tel:+552433671012" style="color:inherit">+55 24 3367-1012</a></p>
+          <p style="color:#9CA3AF;margin:0"><a href="mailto:contato@oticahelena.com.br" style="color:inherit">contato@oticahelena.com.br</a></p>
+        </div>
+
+        <div>
+          <h4 style="font-family:'Playfair Display',serif;margin-bottom:.5rem">Horário de Funcionamento</h4>
+          <p style="color:#9CA3AF;margin:0 0 .25rem">Segunda a Sexta: 9h às 18h</p>
+          <p style="color:#9CA3AF;margin:0 0 .25rem">Sábado: 9h às 13h</p>
+          <p style="color:#9CA3AF;margin:0">Domingo: Fechado</p>
+        </div>
+      </div>
+
+      <div style="text-align:center;padding-top:16px;color:#9CA3AF">© <span id="copyright-year"></span> Ótica Helena</div>
+    </footer>
+
+  </main>
+
+  <!-- Video modal (uses local mp4 files mapped like in main branch) -->
+  <div id="videoModal" class="video-modal" aria-hidden="true" role="dialog">
+    <div class="content" role="document">
+      <button class="close" aria-label="Fechar vídeo">✕</button>
+      <video controls id="videoPlayer" style="display:block;border-radius:8px">
+        Seu navegador não suporta o elemento <code>video</code>.
+      </video>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp -->
+  <button id="wh-floater" aria-label="WhatsApp" style="position:fixed;right:20px;bottom:20px;background:#25D366;color:#fff;border:none;border-radius:50%;width:56px;height:56px;display:flex;align-items:center;justify-content:center;z-index:1000">
+    <i class="fab fa-whatsapp"></i>
+  </button>
+
+  <script>
+    // copyright year
+    document.getElementById('copyright-year').textContent = new Date().getFullYear();
+  </script>
+
+  <script>
+    /* HERO carousel behaviour (v8 style) */
+    (function(){
+      const slides = Array.from(document.querySelectorAll('.carousel-slide'));
+      if (!slides.length) return;
+      let idx = 0;
+      const total = slides.length;
+      const nextBtn = document.getElementById('hero-next');
+      const prevBtn = document.getElementById('hero-prev');
+      function show(i){ slides.forEach(s => s.classList.remove('active')); slides[i].classList.add('active'); }
+      function next(){ idx = (idx+1) % total; show(idx); }
+      function prev(){ idx = (idx-1+total) % total; show(idx); }
+      nextBtn?.addEventListener('click', next);
+      prevBtn?.addEventListener('click', prev);
+      setInterval(next, 6000);
+    })();
+  </script>
+
+  <script>
+    /* Hero image preload and show-class */
+    (function(){
+      const heroImages = ['/images/8.png','/images/13.jpg','/images/4.png','/images/1.png','/images/6.png','/images/3.jpg'];
+      const TIMEOUT = 3000;
+
+      function preload(src){
+        return new Promise(resolve => {
+          try{
+            const img = new Image();
+            img.src = src;
+            if(img.complete) return resolve(true);
+            img.onload = () => resolve(true);
+            img.onerror = () => resolve(true);
+          }catch(e){ resolve(true); }
+        });
+      }
+
+      function raceAll(urls, timeout){
+        const loads = urls.map(preload);
+        const timer = new Promise(resolve => setTimeout(()=>resolve('timeout'), timeout));
+        return Promise.race([Promise.all(loads), timer]).then(r => r==='timeout' ? false : true).catch(()=>false);
+      }
+
+      document.addEventListener('DOMContentLoaded', function(){
+        const hero = document.getElementById('fh5co-hero') || document.querySelector('.carousel-container');
+        if(!hero) return;
+        // ensure first slide visible quickly
+        const first = document.querySelector('.carousel-slide');
+        if(first) first.classList.add('active');
+        raceAll(heroImages, TIMEOUT).then(()=> { if(hero) hero.style.visibility = 'visible'; });
+      });
+    })();
+  </script>
+
+  <script>
+    /* Video modal mapping using local videos (same mapping used in main branch) */
+    (function(){
+      const modal = document.getElementById('videoModal');
+      const player = document.getElementById('videoPlayer');
+      const closeBtn = modal.querySelector('.close');
+
+      function openVideo(src){
+        if(!src) return;
+        player.innerHTML = `<source src="${src}" type="video/mp4">`;
+        try{ player.load(); player.play(); }catch(e){}
+        modal.classList.add('active');
+        modal.setAttribute('aria-hidden','false');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeVideo(){
+        modal.classList.remove('active');
+        modal.setAttribute('aria-hidden','true');
+        try{ player.pause(); player.currentTime = 0; player.innerHTML = ''; }catch(e){}
+        document.body.style.overflow = '';
+      }
+
+      // click handlers delegated
+      document.addEventListener('click', function(e){
+        const btn = e.target.closest && e.target.closest('.btn-demo, .btn-mapa');
+        if(!btn) return;
+        const src = btn.getAttribute('data-video');
+        if(!src) return;
+        e.preventDefault();
+        openVideo(src);
+      });
+
+      closeBtn?.addEventListener('click', closeVideo);
+      modal?.addEventListener('click', function(e){ if(e.target === modal) closeVideo(); });
+      document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeVideo(); });
+    })();
+  </script>
+
+  <script>
+    /* Instagram loader */
+    (function(){
+      const GRID = document.getElementById('instagram-grid');
+      const DIR = '/images/instagram/';
+      const MAX = 5;
+
+      function rand(min,max){ return Math.floor(Math.random()*(max-min+1))+min; }
+      function shuffle(arr){ for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]] } return arr; }
+
+      function render(list){
+        GRID.innerHTML = '';
+        if(!list || !list.length){ GRID.innerHTML = '<p style="color:#9CA3AF">Nenhuma imagem encontrada em /images/instagram/. Faça upload e crie manifest.json.</p>'; return; }
+        const chosen = shuffle(list.slice()).slice(0,MAX);
+        chosen.forEach(fn=>{
+          const card = document.createElement('div'); card.className='instagram-item';
+          const img = document.createElement('img'); img.src = DIR + fn; img.alt = 'Instagram post'; img.loading='lazy';
+          card.appendChild(img);
+          const overlay = document.createElement('div'); overlay.className='inst-overlay';
+          overlay.innerHTML = `<div style="font-size:.9rem;color:#6b7280">@oticahelenaoficial</div><div style="color:#6b7280;font-size:.9rem"><i class="fas fa-heart" aria-hidden="true" style="margin-right:6px"></i>${rand(20,120)} <i class="fas fa-comment" aria-hidden="true" style="margin-left:12px;margin-right:6px"></i>${rand(2,20)}</div>`;
+          card.appendChild(overlay);
+          GRID.appendChild(card);
+        });
+      }
+
+      fetch(DIR + 'manifest.json', {cache:'no-store'}).then(r=>{ if(!r.ok) throw new Error('no manifest'); return r.json(); }).then(json=>{ if(Array.isArray(json)&&json.length) render(json); else render([]); }).catch(()=>{
+        const fallback = ['179204189_947394882674218_8973574321377257468_n_17896405054991605.jpg','177134677_487797905705881_2160494227944878478_n_17925631558569172.jpg','254091200_226130062956568_5700035945243043801_n_17964813826456226.jpg','247455155_1305101769943619_4545926142984902518_n_17943202840610893.jpg'];
+        const checks = fallback.map(fn => fetch(DIR+fn,{method:'HEAD'}).then(r=> r.ok?fn:null).catch(()=>null));
+        Promise.all(checks).then(res=>{ const avail = res.filter(Boolean); if(avail.length) render(avail); else render([]); });
+      });
+    })();
+  </script>
+
+  <script>
+    /* Search behavior: Enter key or click on search icon triggers search; internal page fallback then Google site search */
+    (function(){
+      document.addEventListener('DOMContentLoaded', function(){
+        const input = document.getElementById('sidebar-search-input');
+        const icon = document.getElementById('sidebar-search-icon');
+        if(!input) return;
+
+        async function doSearch(q){
+          if(!q) return;
+          q = q.trim();
+          if(!q) return;
+          const candidates = ['/search.html','/buscar.html','/blog.html'];
+          for(const path of candidates){
+            try{
+              const res = await fetch(path,{method:'HEAD'});
+              if(res && res.ok){ const sep = path.includes('?') ? '&' : '?'; window.location.href = `${path}${sep}q=${encodeURIComponent(q)}`; return; }
+            }catch(e){}
+          }
+          const site = window.location.hostname || 'oticahelena.com.br';
+          window.location.href = `https://www.google.com/search?q=site:${site}+${encodeURIComponent(q)}`;
+        }
+
+        input.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); doSearch(input.value); }});
+        if(icon){
+          icon.addEventListener('click', function(e){ e.preventDefault(); doSearch(input.value); });
+          icon.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); doSearch(input.value); }});
+        }
+      });
+    })();
+  </script>
+
+  <script>
+    /* WhatsApp floater */
+    (function(){
+      const floater = document.getElementById('wh-floater');
+      const PHONE = '5524999118336';
+      floater?.addEventListener('click', function(){
+        const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry/i.test(navigator.userAgent);
+        const text = encodeURIComponent('Olá! Gostaria de mais informações.');
+        if(isMobile) window.location.href = `https://wa.me/${PHONE}?text=${text}`;
+        else window.open(`https://web.whatsapp.com/send?phone=${PHONE}&text=${text}`, '_blank');
+      });
+    })();
+  </script>
+
+  <script>
+  // mobile interface improvements: updated toggle with aria-hidden and focus handling + hero height
+  (function(){
+    const toggle = document.getElementById('fh5co-nav-toggle');
+    const aside = document.getElementById('fh5co-aside');
+    const overlay = document.getElementById('mobile-nav-overlay');
+
+    if(toggle && aside){
+      aside.setAttribute('aria-hidden', 'true');
+      toggle.setAttribute('aria-expanded','false');
+
+      function openMenu(){
+        aside.classList.add('open');
+        aside.setAttribute('aria-hidden','false');
+        toggle.setAttribute('aria-expanded','true');
+        overlay.classList.add('active');
+        overlay.setAttribute('aria-hidden','false');
+        document.body.style.overflow = 'hidden';
+        const firstLink = aside.querySelector('a[href], button:not([disabled])');
+        if(firstLink) firstLink.focus();
+      }
+      function closeMenu(returnFocus = true){
+        aside.classList.remove('open');
+        aside.setAttribute('aria-hidden','true');
+        toggle.setAttribute('aria-expanded','false');
+        overlay.classList.remove('active');
+        overlay.setAttribute('aria-hidden','true');
+        document.body.style.overflow = '';
+        if(returnFocus) toggle.focus();
+      }
+
+      toggle.addEventListener('click', function(e){
+        e.preventDefault();
+        if(aside.classList.contains('open')) closeMenu();
+        else openMenu();
+      });
+
+      overlay && overlay.addEventListener('click', function(){ closeMenu(); });
+
+      document.addEventListener('keydown', function(e){
+        if(e.key === 'Escape' && aside.classList.contains('open')) closeMenu();
+      });
+
+      aside.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', function(){
+          if(window.innerWidth <= 1024) closeMenu();
+        });
+      });
+    }
+
+    function setHeroHeight(){
+      const slides = document.querySelectorAll('.carousel-slide, .flexslider .slides li');
+      const vh = window.innerHeight;
+      slides.forEach(s => {
+        if(window.innerWidth > 768){
+          s.style.height = vh + 'px';
+        } else {
+          s.style.height = 'auto';
+          s.style.minHeight = '60vh';
+        }
+      });
+    }
+    window.addEventListener('resize', setHeroHeight);
+    document.addEventListener('DOMContentLoaded', setHeroHeight);
+  })();
+  </script>
+
+  <!-- keep legacy scripts if required by other pages -->
+  <script src="js/jquery.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

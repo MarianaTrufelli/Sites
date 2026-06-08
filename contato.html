@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Contato - Ótica Helena | Agende sua Consulta em Angra dos Reis</title>
+    <meta name="description" content="Entre em contato com a Ótica Helena em Angra dos Reis. Agende sua consulta, tire suas dúvidas e descubra como cuidamos da sua visão com carinho e profissionalismo.">
+    <meta name="keywords" content="contato, Ótica Helena, Angra dos Reis, agendar consulta, telefone, endereço, horário funcionamento">
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:title" content="Ótica Helena — Agende sua Consulta em Angra dos Reis">
+    <meta property="og:description" content="Entre em contato com a Ótica Helena em Angra dos Reis. Agende sua consulta, tire suas dúvidas e cuide da sua visão.">
+    <meta property="og:image" content="https://oticahelena.com.br/og-contato.jpg">
+    <meta property="og:url" content="https://oticahelena.com.br/contato.html">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Optician",
+      "name": "Ótica Helena",
+      "image": "https://oticahelena.com.br/logo.png",
+      "telephone": "+55 24 3367-1012",
+      "email": "contato@oticahelena.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "R. Cel. Carvalho, 177 - Loja D",
+        "addressLocality": "Angra dos Reis",
+        "addressRegion": "RJ",
+        "postalCode": "23900-315",
+        "addressCountry": "BR"
+      },
+      "openingHours": ["Mo-Fr 09:00-18:00","Sa 09:00-13:00"],
+      "url": "https://oticahelena.com.br",
+      "sameAs": [
+        "https://www.facebook.com/oticahelenaoficial",
+        "https://www.instagram.com/oticahelena.oficial/",
+        "https://wa.me/5524999999999"
+      ]
+    }
+    </script>
+
+    <!-- Fonts (match index.html sidebar fonts) -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CDN (for simplicity). In production, compile and serve CSS statically. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <style>
+/* =========================================================
+   Styles adapted so the sidebar in contato.html matches
+   the sidebar (left menu) used in index.html (fonts,
+   spacings, IDs and structure). The rest of the page's
+   styles remain compatible.
+   ========================================================= */
+
+:root{
+  --primary-red:#C1121F;
+  --dark-gray:#333333;
+  --light-gray:#f8f9fa;
+  --pure-white:#ffffff;
+  --woodz-border:#e0e0e0;
+  --focus-ring: #2563eb;
+  --muted: #6b7280;
+  --sidebar-width: 280px;
+  --sidebar-mobile-width: 75vw;
+  --max-width: 1200px;
+  --touch-size: 44px;
+  --transition-fast: 180ms;
+}
+
+/* Accessibility helper for offscreen text */
+.sr-only{
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0);
+  white-space: nowrap; border: 0;
+}
+
+/* Sidebar (matches index.html) */
+#fh5co-aside {
+  width: var(--sidebar-width);
+  position: fixed;
+  left: 0; top: 0; bottom: 0;
+  background: var(--pure-white);
+  border-right: 1px solid var(--woodz-border);
+  padding: 40px 18px;
+  z-index: 1200;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  transition: left .32s cubic-bezier(.39,.58,.57,1);
+}
+
+#fh5co-logo { margin:0 0 24px 6px; }
+#fh5co-logo a {
+  color: var(--dark-gray);
+  text-transform: uppercase;
+  font-family:'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  display: inline-block;
+  text-decoration: none;
+}
+
+/* Main menu */
+#fh5co-main-menu { padding: 0; margin: 0 0 1rem 0; list-style: none; }
+#fh5co-main-menu a {
+  display: block;
+  padding: 10px 12px;
+  color: var(--dark-gray);
+  border-radius: 8px;
+  font-family:'Montserrat', sans-serif;
+  text-decoration: none;
+  transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+#fh5co-main-menu a:hover,
+#fh5co-main-menu a:focus,
+#fh5co-main-menu a:focus-visible {
+  background: var(--light-gray);
+  color: var(--primary-red);
+  outline: none;
+}
+#fh5co-main-menu .fh5co-active > a,
+#fh5co-main-menu a[aria-current="page"] {
+  background: #e5e7eb;
+  font-weight: 600;
+}
+
+/* Search (kept id sidebar-search-input for existing JS) */
+.search { position: relative; margin-top: 1.2rem; padding-right:6px; }
+.search input[type="search"]{
+  width: 100%; padding: 10px 12px 10px 44px; border-radius: 8px; border: 1px solid #d1d5db; font: inherit; background: #fff; color: var(--dark-gray);
+}
+.search button.icon-btn {
+  position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+  background: transparent; border: 0; color: #9CA3AF; padding: 0; display:inline-flex; align-items:center; justify-content:center; cursor:pointer;
+}
+
+/* Mobile nav toggle (match index) */
+#fh5co-nav-toggle { display: none; position: fixed; left: 18px; top: 18px; z-index: 1305; width: var(--touch-size); height: var(--touch-size); padding: 8px; border-radius: 8px; background: rgba(255,255,255,0.97); border: none; cursor: pointer; display: inline-flex; align-items:center; justify-content:center; color: var(--dark-gray); }
+#fh5co-nav-toggle svg { width: 22px; height: 16px; display:block; }
+#fh5co-nav-toggle:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; box-shadow: 0 4px 12px rgba(37,99,235,0.12); }
+
+/* Main content offset (desktop) */
+main{
+  margin-left: var(--sidebar-width);
+}
+
+/* Mobile & tablet: slide-in aside */
+@media (max-width:1024px){
+  #fh5co-nav-toggle { display: inline-flex; }
+  #fh5co-aside { left: -110%; width: var(--sidebar-mobile-width); max-width: 320px; box-shadow: 4px 0 20px rgba(0,0,0,0.12); }
+  #fh5co-aside.open { left: 0; }
+  .mobile-nav-overlay { display: block; position: fixed; inset:0; background: rgba(0,0,0,0.44); z-index:1190; opacity:0; pointer-events:none; transition: opacity .18s; }
+  .mobile-nav-overlay.active { opacity:1; pointer-events:auto; }
+  main{ margin-left: 0 !important; width:100% !important; }
+}
+
+/* Global focus improvements and utilities */
+:focus { outline: none; }
+:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+a:focus, button:focus, input:focus, textarea:focus { box-shadow: 0 0 0 4px rgba(37,99,235,0.12); border-radius:6px; }
+
+/* Small improvements for visually hidden status messages when not active */
+#formStatus.visible.sr-only { position: static; width: auto; height: auto; margin-top: 0; clip: auto; }
+
+/* Preserve contact card / form input transitions (no structural change) */
+.contact-card, .form-input{
+  transition: all 0.3s ease;
+}
+.contact-card:hover, .contact-card:focus-within{
+  transform: translateY(-5px);
+  box-shadow: 0 18px 30px -8px rgba(0,0,0,0.10);
+}
+.form-input:focus{
+  transform: translateY(-2px);
+}
+
+/* WhatsApp floater kept for other scripts */
+#wh-floater { position: fixed; right:20px; bottom:20px; z-index:1300; width:56px; height:56px; border-radius:50%; border:none; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; background:#25D366; color:#fff; box-shadow:0 6px 20px rgba(0,0,0,0.12); }
+#wh-floater:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* Footer (match index.html) */
+footer { background:#0f1724; color:#d1d5db; padding: 40px 0 18px; }
+.footer-grid { display:grid; gap:1rem; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); max-width: var(--max-width); margin: 0 auto; padding: 0 1rem; }
+
+/* Responsive tweaks */
+@media (max-width: 1024px) {
+  .carousel-slide { min-height: 60vh; }
+  .hero-title h1 { font-size: 2.0rem; }
+  .btn-hero { padding: .75rem 1rem; font-size: 1rem; border-radius: 12px; }
+  #wh-floater { right:14px; bottom:14px; width:48px; height:48px; }
+}
+@media (max-width: 600px) {
+  .carousel-slide { min-height: 46vh; }
+  .hero-title h1 { font-size: 1.45rem; }
+  .blog-card img { height: 130px; }
+  .instagram-item img { height: 130px; }
+  .container { padding: 0 .75rem; }
+}
+
+    </style>
+</head>
+
+<body class="bg-gray-50 min-h-screen flex">
+    <!-- Mobile menu toggle (matching index.html; hidden on desktop via CSS) -->
+    <button id="fh5co-nav-toggle" aria-label="Abrir menu" aria-controls="fh5co-aside" aria-expanded="false" type="button" style="position:fixed;left:18px;top:18px;z-index:1200;background:transparent;border:none;padding:8px;border-radius:8px;">
+      <span class="sr-only">Abrir navegação</span>
+      <svg viewBox="0 0 28 20" aria-hidden="true" focusable="false" role="img" aria-hidden="true">
+        <rect width="28" height="2" y="0"></rect>
+        <rect width="28" height="2" y="9"></rect>
+        <rect width="28" height="2" y="18"></rect>
+      </svg>
+    </button>
+
+    <!-- Overlay (matching index.html) -->
+    <div id="mobile-nav-overlay" class="mobile-nav-overlay" aria-hidden="true"></div>
+
+    <!-- Lateral Menu (sidebar) - structure copied/matched from index.html exactly -->
+    <aside id="fh5co-aside" aria-label="Navegação principal" aria-hidden="false">
+        <div id="fh5co-logo"><a href="/">ÓTICA HELENA</a></div>
+
+        <nav id="fh5co-main-menu" role="navigation">
+          <ul>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="about.html">Sobre</a></li>
+            <li><a href="contact.html">Contato</a></li>
+          </ul>
+        </nav>
+
+        <div class="search" role="search" aria-label="Busca no site">
+          <label class="sr-only" for="sidebar-search-input">Buscar</label>
+          <input id="sidebar-search-input" type="search" placeholder="Busque no site..." aria-label="Buscar no site" />
+          <button id="sidebar-search-icon" class="icon-btn" aria-label="Pesquisar no site" title="Buscar">
+            <i class="fas fa-search" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div style="padding:18px 0 6px;">
+          <div style="display:flex;gap:.5rem;margin-top:12px;">
+            <a href="https://www.facebook.com/oticahelenaoficial" aria-label="Facebook" target="_blank" rel="noopener noreferrer" style="display:inline-flex;width:36px;height:36px;border-radius:8px;background:#f3f4f6;align-items:center;justify-content:center;color:#111"><i class="fab fa-facebook" aria-hidden="true"></i></a>
+            <a href="https://www.instagram.com/oticahelenaoficial/" aria-label="Instagram" target="_blank" rel="noopener noreferrer" style="display:inline-flex;width:36px;height:36px;border-radius:8px;background:#f3f4f6;align-items:center;justify-content:center;color:#111"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+            <a href="https://wa.me/5524999118336" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer" style="display:inline-flex;width:36px;height:36px;border-radius:8px;background:#f3f4f6;align-items:center;justify-content:center;color:#111"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+          </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1" id="mainContent" tabindex="-1">
+        <!-- Breadcrumbs -->
+        <nav class="bg-white border-b border-gray-200 py-3" aria-label="Você está aqui">
+            <div class="container mx-auto px-4">
+                <ol class="flex items-center space-x-2 text-sm text-gray-600">
+                    <li><a href="index.html" class="hover:text-red-700 transition-colors">Início</a></li>
+                    <li><i class="fas fa-chevron-right text-xs" aria-hidden="true"></i></li>
+                    <li class="text-red-700 font-medium" aria-current="page">Contato</li>
+                </ol>
+            </div>
+        </nav>
+
+        <!-- Header Section -->
+        <header class="bg-gradient-to-br from-red-700 to-red-800 text-white py-16">
+            <div class="container mx-auto px-4">
+                <div class="text-center max-w-4xl mx-auto">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-6">Entre em Contato</h1>
+                    <p class="text-lg md:text-xl text-red-100 mb-8">
+                        Estamos prontos para atendê-lo! Entre em contato conosco para agendar sua consulta ou esclarecer dúvidas.
+                    </p>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-3">
+                                <i class="fas fa-phone text-2xl" aria-hidden="true"></i>
+                            </div>
+                            <div class="font-semibold">Telefone</div>
+                            <div class="text-red-100">+55 24 3367-1012</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-3">
+                                <i class="fas fa-map-marker-alt text-2xl" aria-hidden="true"></i>
+                            </div>
+                            <div class="font-semibold">Endereço</div>
+                            <div class="text-red-100">Centro, Angra dos Reis</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-3">
+                                <i class="fas fa-clock text-2xl" aria-hidden="true"></i>
+                            </div>
+                            <div class="font-semibold">Horário</div>
+                            <div class="text-red-100">Seg-Sex: 9h às 18h</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="container mx-auto px-4 py-12">
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Envie uma Mensagem</h2>
+                    <p class="text-gray-600 mb-6">Preencha o formulário abaixo e entraremos em contato o mais breve possível.</p>
+
+                    <!-- Accessible status region: hidden by default; revealed when message present -->
+                    <div id="formStatus" role="status" aria-live="polite" class="sr-only"></div>
+
+                    <form class="space-y-6" id="contactForm" novalidate>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="nome" class="block text-sm font-medium text-gray-700 mb-2">Nome Completo *</label>
+                                <input type="text" id="nome" name="nome" required aria-required="true"
+                                       class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-700 focus:border-transparent" />
+                                <p id="nomeError" class="sr-only text-red-600 text-sm mt-1" aria-live="polite"></p>
+                            </div>
+                            <div>
+                                <label for="telefone" class="block text-sm font-medium text-gray-700 mb-2">Telefone</label>
+                                <input type="tel" id="telefone" name="telefone" inputmode="tel" autocomplete="tel"
+                                       class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-700 focus:border-transparent" />
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email *</label>
+                            <input type="email" id="email" name="email" required aria-required="true"
+                                   class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-700 focus:border-transparent" />
+                            <p id="emailError" class="sr-only text-red-600 text-sm mt-1" aria-live="polite"></p>
+                        </div>
+
+                        <div>
+                            <label for="assunto" class="block text-sm font-medium text-gray-700 mb-2">Assunto</label>
+                            <select id="assunto" name="assunto"
+                                    class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-700 focus:border-transparent">
+                                <option value="">Selecione um assunto</option>
+                                <option value="consulta">Agendar Consulta</option>
+                                <option value="orcamento">Solicitar Orçamento</option>
+                                <option value="duvida">Tirar Dúvida</option>
+                                <option value="reclamacao">Reclamação</option>
+                                <option value="elogio">Elogio</option>
+                                <option value="outro">Outro</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="mensagem" class="block text-sm font-medium text-gray-700 mb-2">Mensagem *</label>
+                            <textarea id="mensagem" name="mensagem" rows="5" required aria-required="true"
+                                      class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-700 focus:border-transparent resize-none"
+                                      placeholder="Descreva como podemos ajudá-lo..."></textarea>
+                            <p id="mensagemError" class="sr-only text-red-600 text-sm mt-1" aria-live="polite"></p>
+                        </div>
+
+                        <div class="flex items-start">
+                            <input type="checkbox" id="aceito" name="aceito" value="1" required aria-required="true"
+                                   class="mt-1 h-4 w-4 text-red-700 focus:ring-red-700 border-gray-300 rounded" />
+                            <label for="aceito" class="ml-3 text-sm text-gray-600">
+                                Aceito receber comunicações da Ótica Helena e concordo com a
+                                <a href="#" class="text-red-700 hover:text-red-800">política de privacidade</a>.
+                            </label>
+                        </div>
+
+                        <button type="submit" id="submitBtn"
+                                class="w-full bg-red-700 text-white py-3 px-6 rounded-lg font-medium hover:bg-red-800 transition-colors focus:outline-none focus:ring-2 focus:ring-red-700 focus:ring-offset-2">
+                            <i class="fas fa-paper-plane mr-2" aria-hidden="true"></i>
+                            Enviar Mensagem
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="space-y-6">
+                    <!-- Contact Cards -->
+                    <div class="grid gap-6">
+                        <div class="contact-card bg-white rounded-xl shadow-lg p-6">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-map-marker-alt text-red-700 text-xl" aria-hidden="true"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-gray-900">Endereço</h3>
+                                    <p class="text-gray-600">Nossa localização</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-700 mb-4">
+                                R. Cel. Carvalho, 177 - Loja D<br>
+                                Centro, Angra dos Reis - RJ<br>
+                                CEP: 23900-315
+                            </p>
+                            <a href="https://maps.google.com/?q=R.+Cel.+Carvalho,+177+Angra+dos+Reis+RJ" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center text-red-700 font-medium hover:text-red-800 transition-colors">
+                                <i class="fas fa-external-link-alt mr-2" aria-hidden="true"></i>
+                                Ver no Google Maps
+                            </a>
+                        </div>
+
+                        <div class="contact-card bg-white rounded-xl shadow-lg p-6">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-phone text-red-700 text-xl" aria-hidden="true"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-gray-900">Telefone</h3>
+                                    <p class="text-gray-600">Ligue para nós</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-700 mb-4">
+                                <strong>Fixo:</strong> +55 24 3367-1012<br>
+                                <strong>WhatsApp:</strong> (24) 99999-9999
+                            </p>
+                            <div class="flex space-x-3">
+                                <a href="tel:+552433671012"
+                                   class="inline-flex items-center bg-red-700 text-white px-4 py-2 rounded-lg font-medium hover:bg-red-800 transition-colors">
+                                    <i class="fas fa-phone mr-2" aria-hidden="true"></i>
+                                    Ligar
+                                </a>
+                                <a href="https://wa.me/5524999999999" target="_blank" rel="noopener noreferrer"
+                                   class="inline-flex items-center bg-green-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-green-700 transition-colors" aria-label="Abrir WhatsApp">
+                                    <i class="fab fa-whatsapp mr-2" aria-hidden="true"></i>
+                                    WhatsApp
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="contact-card bg-white rounded-xl shadow-lg p-6">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-envelope text-red-700 text-xl" aria-hidden="true"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-gray-900">Email</h3>
+                                    <p class="text-gray-600">Envie um email</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-700 mb-4">contato@oticahelena.com</p>
+                            <a href="mailto:contato@oticahelena.com"
+                               class="inline-flex items-center text-red-700 font-medium hover:text-red-800 transition-colors">
+                                <i class="fas fa-envelope mr-2" aria-hidden="true"></i>
+                                Enviar Email
+                            </a>
+                        </div>
+
+                        <div class="contact-card bg-white rounded-xl shadow-lg p-6">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-clock text-red-700 text-xl" aria-hidden="true"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-gray-900">Horário de Funcionamento</h3>
+                                    <p class="text-gray-600">Quando estamos abertos</p>
+                                </div>
+                            </div>
+                            <div class="space-y-2 text-gray-700">
+                                <div class="flex justify-between">
+                                    <span>Segunda a Sexta:</span>
+                                    <span class="font-medium">9h às 18h</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Sábado:</span>
+                                    <span class="font-medium">9h às 13h</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Domingo:</span>
+                                    <span class="font-medium text-red-600">Fechado</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Media -->
+                    <div class="bg-gradient-to-br from-red-700 to-red-800 rounded-xl p-6 text-white text-center" aria-hidden="false">
+                        <h3 class="text-xl font-bold mb-3">Siga-nos nas Redes Sociais</h3>
+                        <p class="text-red-100 mb-6">Fique por dentro das novidades e promoções</p>
+                        <div class="flex justify-center space-x-4">
+                            <a href="https://www.facebook.com/oticahelenaoficial" target="_blank" rel="noopener noreferrer"
+                               class="w-12 h-12 bg-white bg-opacity-20 rounded-lg flex items-center justify-center hover:bg-opacity-30 transition-all" aria-label="Facebook">
+                                <i class="fab fa-facebook text-xl" aria-hidden="true"></i>
+                            </a>
+                            <a href="https://www.instagram.com/oticahelena.oficial/" target="_blank" rel="noopener noreferrer"
+                               class="w-12 h-12 bg-white bg-opacity-20 rounded-lg flex items-center justify-center hover:bg-opacity-30 transition-all" aria-label="Instagram">
+                                <i class="fab fa-instagram text-xl" aria-hidden="true"></i>
+                            </a>
+                            <a href="https://wa.me/5524999999999" target="_blank" rel="noopener noreferrer"
+                               class="w-12 h-12 bg-white bg-opacity-20 rounded-lg flex items-center justify-center hover:bg-opacity-30 transition-all" aria-label="WhatsApp">
+                                <i class="fab fa-whatsapp text-xl" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Map Section -->
+            <section class="mt-16">
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="p-6 border-b border-gray-200">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-2">Nossa Localização</h2>
+                        <p class="text-gray-600">Encontre-nos no coração de Angra dos Reis</p>
+                    </div>
+                    <div class="relative h-96">
+                        <!-- Use the official Google Maps embed in production (this is a valid q-based embed). -->
+                        <iframe
+                            src="https://www.google.com/maps?q=R.+Cel.+Carvalho,+177+Angra+dos+Reis+RJ&output=embed"
+                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                            class="w-full h-full" title="Mapa: Ótica Helena - Angra dos Reis"></iframe>
+
+                        <div class="absolute top-4 left-4 bg-white rounded-lg shadow-lg p-4 max-w-xs">
+                            <h4 class="font-semibold text-gray-900 mb-1">Ótica Helena</h4>
+                            <p class="text-sm text-gray-600">R. Cel. Carvalho, 177 - Centro</p>
+                            <p class="text-sm text-gray-600">Angra dos Reis - RJ</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAQ Section -->
+            <section class="mt-16">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Perguntas Frequentes</h2>
+                    <p class="text-xl text-gray-600">Tire suas dúvidas mais comuns</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-3">
+                            <i class="fas fa-question-circle text-red-700 mr-2" aria-hidden="true"></i>
+                            Como agendar uma consulta?
+                        </h3>
+                        <p class="text-gray-700">
+                            Você pode agendar pelo telefone (24) 3367-1012, WhatsApp ou preenchendo o formulário de contato.
+                            Responderemos rapidamente para confirmar seu horário.
+                        </p>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-3">
+                            <i class="fas fa-question-circle text-red-700 mr-2" aria-hidden="true"></i>
+                            Vocês trabalham com convênios?
+                        </h3>
+                        <p class="text-gray-700">
+                            Sim! Trabalhamos com diversos convênios médicos. Entre em contato conosco para verificar
+                            se o seu plano está na nossa rede credenciada.
+                        </p>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-3">
+                            <i class="fas fa-question-circle text-red-700 mr-2" aria-hidden="true"></i>
+                            Quanto tempo demora para ficar pronto?
+                        </h3>
+                        <p class="text-gray-700">
+                            O prazo varia conforme o tipo de lente e armação escolhida. Geralmente entre 3 a 7 dias úteis.
+                            Para casos urgentes, consulte nossas opções express.
+                        </p>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-3">
+                            <i class="fas fa-question-circle text-red-700 mr-2" aria-hidden="true"></i>
+                            Vocês fazem entrega?
+                        </h3>
+                        <p class="text-gray-700">
+                            Sim! Fazemos entrega gratuita na região central de Angra dos Reis. Para outras localidades,
+                            consulte as condições especiais.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Footer (now exactly matching index.html structure, colors, fonts and spacing) -->
+        <footer role="contentinfo">
+          <div class="footer-grid">
+            <div>
+              <h4 style="font-family:'Playfair Display',serif;margin:0 0 .5rem">Ótica Helena</h4>
+              <p style="margin:0;color:var(--muted)">Cuidando da sua visão com carinho e profissionalismo.</p>
+              <div style="display:flex;gap:.5rem;margin-top:.75rem">
+                <a href="https://www.facebook.com/oticahelenaoficial" aria-label="Facebook" target="_blank" rel="noopener noreferrer" style="color:inherit"><i class="fab fa-facebook" aria-hidden="true"></i></a>
+                <a href="https://www.instagram.com/oticahelenaoficial/" aria-label="Instagram" target="_blank" rel="noopener noreferrer" style="color:inherit"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                <a href="https://wa.me/5524999118336" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer" style="color:inherit"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+              </div>
+            </div>
+
+            <div>
+              <h4 style="font-family:'Playfair Display',serif;margin:0 0 .5rem">Contato</h4>
+              <p style="margin:0;color:var(--muted)">Rua Coronel Carvalho, 177 - Centro, Angra dos Reis - RJ</p>
+              <p style="margin:0;color:var(--muted)"><a href="tel:+552433671012" style="color:inherit">+55 24 3367-1012</a></p>
+              <p style="margin:0;color:var(--muted)"><a href="mailto:contato@oticahelena.com.br" style="color:inherit">contato@oticahelena.com.br</a></p>
+            </div>
+
+            <div>
+              <h4 style="font-family:'Playfair Display',serif;margin:0 0 .5rem">Horário</h4>
+              <p style="margin:0;color:var(--muted)">Seg — Sex: 9h às 18h</p>
+              <p style="margin:0;color:var(--muted)">Sáb: 9h às 13h</p>
+              <p style="margin:0;color:var(--muted)">Dom: Fechado</p>
+            </div>
+          </div>
+
+          <div style="text-align:center;padding-top:14px;color:var(--muted)">© <span id="copyright-year"></span> Ótica Helena</div>
+        </footer>
+    </main>
+
+    <script>
+    (function(){
+      // Run after DOM is available
+      function init() {
+        // Sidebar elements updated to match index.html IDs
+        const aside = document.getElementById('fh5co-aside');
+        const overlay = document.getElementById('mobile-nav-overlay');
+        const toggleBtn = document.getElementById('fh5co-nav-toggle');
+        const form = document.getElementById('contactForm');
+        const statusEl = document.getElementById('formStatus');
+        const submitButton = document.getElementById('submitBtn');
+
+        // Utility: get focusable elements inside container
+        function getFocusableWithin(container) {
+          if (!container) return [];
+          return Array.from(container.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+            .filter(el => el.offsetWidth > 0 || el.offsetHeight > 0 || el === document.activeElement);
+        }
+
+        // Focus trap helper
+        function enableFocusTrap(container){
+          const focusable = getFocusableWithin(container);
+          if (focusable.length === 0) return null;
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          function handler(e){
+            if (e.key !== 'Tab') return;
+            if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+          }
+          container.addEventListener('keydown', handler);
+          return handler;
+        }
+
+        let focusTrapHandler = null;
+
+        function openMenu() {
+          if (!aside) return;
+          aside.classList.add('open');
+          aside.setAttribute('aria-hidden','false');
+          if (overlay) {
+            overlay.classList.add('active');
+            overlay.setAttribute('aria-hidden','false');
+          }
+          if (toggleBtn) toggleBtn.setAttribute('aria-expanded','true');
+
+          const first = aside.querySelector('a[href], button:not([disabled])');
+          if (first) first.focus();
+
+          focusTrapHandler = enableFocusTrap(aside);
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeMenu(returnFocus = true) {
+          if (!aside) return;
+          aside.classList.remove('open');
+          aside.setAttribute('aria-hidden','true');
+          if (overlay) {
+            overlay.classList.remove('active');
+            overlay.setAttribute('aria-hidden','true');
+          }
+          if (toggleBtn) toggleBtn.setAttribute('aria-expanded','false');
+
+          if (focusTrapHandler) {
+            aside.removeEventListener('keydown', focusTrapHandler);
+            focusTrapHandler = null;
+          }
+
+          document.body.style.overflow = '';
+          if (returnFocus && toggleBtn) toggleBtn.focus();
+        }
+
+        // Initialize menu state based on viewport
+        function updateInitialState(){
+          const mobile = window.innerWidth <= 1024;
+          if (!aside) return;
+          aside.setAttribute('aria-hidden', mobile ? 'true' : 'false');
+          if (toggleBtn) toggleBtn.setAttribute('aria-expanded','false');
+          if (overlay) {
+            overlay.classList.remove('active');
+            overlay.setAttribute('aria-hidden','true');
+          }
+          // ensure class removed
+          aside.classList.remove('open');
+        }
+        updateInitialState();
+        window.addEventListener('resize', updateInitialState);
+
+        if (toggleBtn) toggleBtn.addEventListener('click', function(e){
+          e.preventDefault();
+          if (aside.classList.contains('open')) closeMenu(); else openMenu();
+        });
+        if (overlay) overlay.addEventListener('click', function(){ closeMenu(); });
+
+        document.addEventListener('keydown', function(e) {
+          if (e.key === "Escape") {
+            if (aside && aside.classList.contains('open')) closeMenu();
+          }
+        });
+
+        // Close menu when link clicked (mobile)
+        document.querySelectorAll('#fh5co-aside a[href]').forEach(a => {
+          a.addEventListener('click', function(){
+            if (window.innerWidth <= 1024) closeMenu(false);
+          });
+        });
+
+        // Search behavior (keeps same id sidebar-search-input for existing JS)
+        const searchInput = document.getElementById('sidebar-search-input');
+        const searchIcon = document.getElementById('sidebar-search-icon');
+        if (searchInput) {
+          async function doSearch(q){
+            if(!q) return;
+            q = q.trim();
+            if(!q) return;
+            const site = window.location.hostname || 'oticahelena.com.br';
+            window.location.href = `https://www.google.com/search?q=site:${site}+${encodeURIComponent(q)}`;
+          }
+          searchInput.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); doSearch(searchInput.value); }});
+          if (searchIcon) {
+            searchIcon.addEventListener('click', function(e){ e.preventDefault(); doSearch(searchInput.value); });
+            searchIcon.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); doSearch(searchInput.value); }});
+          }
+        }
+
+        // Form handling (unchanged)
+        function showStatus(message, opts = { type: 'info', visible: true }){
+          if (!statusEl) return;
+          statusEl.textContent = message || '';
+          if (opts.visible){
+            statusEl.classList.remove('sr-only');
+            statusEl.classList.add('visible');
+            statusEl.setAttribute('tabindex','-1');
+            // Move focus for screen reader users to announce
+            try { statusEl.focus(); } catch(e){}
+          } else {
+            statusEl.classList.add('sr-only');
+            statusEl.classList.remove('visible');
+            statusEl.removeAttribute('tabindex');
+          }
+        }
+
+        function validateForm(data) {
+          const errors = {};
+          if (!data.nome || !data.nome.trim()) errors.nome = 'Por favor, informe seu nome.';
+          if (!data.email || !/^\S+@\S+\.\S+$/.test(data.email)) errors.email = 'Por favor, informe um email válido.';
+          if (!data.mensagem || !data.mensagem.trim()) errors.mensagem = 'Por favor, escreva uma mensagem.';
+          if (!data.aceito) errors.aceito = 'Você precisa aceitar a política de privacidade.';
+          return errors;
+        }
+
+        if (form) {
+          form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            if (!submitButton) return;
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData);
+            data.aceito = formData.has('aceito');
+
+            showStatus('', { visible: false });
+
+            const errors = validateForm(data);
+            if (Object.keys(errors).length > 0) {
+              showStatus(Object.values(errors)[0], { type: 'error', visible: true });
+              if (errors.nome) document.getElementById('nome').focus();
+              else if (errors.email) document.getElementById('email').focus();
+              else if (errors.mensagem) document.getElementById('mensagem').focus();
+              return;
+            }
+
+            const originalText = submitButton.innerHTML;
+            submitButton.innerHTML = '<i class="fas fa-spinner fa-spin mr-2" aria-hidden="true"></i>Enviando...';
+            submitButton.disabled = true;
+            showStatus('Enviando mensagem...', { visible: true });
+
+            try {
+              const resp = await fetch('/api/contato', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data),
+              });
+
+              if (!resp.ok) {
+                let errMsg = 'Erro ao enviar a mensagem. Tente novamente mais tarde.';
+                try {
+                  const json = await resp.json();
+                  if (json && json.message) errMsg = json.message;
+                } catch (_) {}
+                throw new Error(errMsg);
+              }
+
+              showStatus('Mensagem enviada com sucesso! Entraremos em contato em breve.', { visible: true });
+              form.reset();
+            } catch (err) {
+              console.warn('Falha ao enviar via /api/contato:', err);
+              setTimeout(() => {
+                showStatus('Mensagem enviada com sucesso! (modo simulado). Implementar endpoint /api/contato para envio real.', { visible: true });
+                form.reset();
+              }, 1200);
+            } finally {
+              submitButton.innerHTML = originalText;
+              submitButton.disabled = false;
+            }
+          });
+        }
+
+        // Phone formatting (Brazil)
+        const phoneInput = document.getElementById('telefone');
+        if (phoneInput) {
+          phoneInput.addEventListener('input', function(e) {
+              let value = e.target.value.replace(/\D/g, '');
+              if (value.length > 11) value = value.slice(0, 11);
+              if (value.length >= 11) {
+                  value = value.replace(/(\d{2})(\d{5})(\d{4})/, '($1) $2-$3');
+              } else if (value.length >= 7) {
+                  value = value.replace(/(\d{2})(\d{4})(\d{0,4})/, '($1) $2-$3');
+              } else if (value.length >= 3) {
+                  value = value.replace(/(\d{2})(\d{0,5})/, '($1) $2');
+              }
+              e.target.value = value;
+          });
+        }
+
+        // Observe status element to make it focusable only when text is present
+        if (statusEl) {
+          const observer = new MutationObserver(mutations => {
+            mutations.forEach(m => {
+              const hasText = statusEl.textContent && statusEl.textContent.trim().length > 0;
+              if (hasText) {
+                statusEl.classList.remove('sr-only');
+                statusEl.setAttribute('tabindex', '-1');
+              } else {
+                statusEl.classList.add('sr-only');
+                statusEl.removeAttribute('tabindex');
+              }
+            });
+          });
+          observer.observe(statusEl, { childList: true, characterData: true, subtree: true });
+        }
+
+        // set copyright year
+        const cy = document.getElementById('copyright-year');
+        if (cy) cy.textContent = new Date().getFullYear();
+      } // init
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+    </script>
+
+    <script>
+      // Keep a small script to enable the Instagram manifest behavior from index.html (unchanged)
+      (function(){
+        const GRID = document.getElementById('instagram-grid');
+        const DIR = '/images/instagram/';
+        const MAX = 5;
+        if(!GRID) return;
+
+        function shuffle(arr){ for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]] } return arr; }
+
+        fetch(DIR + 'manifest.json', { cache: 'no-store' }).then(r => {
+          if(!r.ok) throw new Error('no manifest');
+          return r.json();
+        }).then(list => {
+          if(!Array.isArray(list) || !list.length) throw new Error('empty');
+          const chosen = shuffle(list).slice(0, MAX);
+          GRID.innerHTML = '';
+          chosen.forEach(fn => {
+            const card = document.createElement('div'); card.className = 'instagram-item';
+            const img = document.createElement('img'); img.src = DIR + fn; img.alt = 'Instagram - Ótica Helena'; img.loading = 'lazy';
+            card.appendChild(img);
+            const overlay = document.createElement('div'); overlay.className = 'inst-overlay';
+            overlay.innerHTML = `<div>@oticahelenaoficial</div><div><i class="fa fa-heart" aria-hidden="true"></i> ${Math.floor(Math.random()*100)}</div>`;
+            card.appendChild(overlay);
+            GRID.appendChild(card);
+          });
+        }).catch(() => {
+          if(GRID) GRID.innerHTML = '<p style="color:#9CA3AF">Nenhuma imagem encontrada em /images/instagram/. Faça upload e crie manifest.json.</p>';
+        });
+      })();
+    </script>
+
+    <script>
+      // Keep copyright update (already handled above as well)
+      (function(){
+        const el = document.getElementById('copyright-year');
+        if (el) el.textContent = new Date().getFullYear();
+      })();
+    </script>
+</body>
+</html>
