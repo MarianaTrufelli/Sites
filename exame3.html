@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exame de Acuidade Visual — Ótica Helena</title>
+
+    <!-- Fonts & icons (matched to exame.html) -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Tokens and palette copied from exame.html to match fonts/colors */
+        :root{
+          --primary-red: #C1121F;
+          --dark-gray: #333333;
+          --light-gray: #f8f9fa;
+          --pure-white: #ffffff;
+          --woodz-border: #e0e0e0;
+          --focus-ring: #2563eb;
+          --muted: #6b7280;
+
+          /* layout tokens (kept similar) */
+          --max-width: 1200px;
+          --card-radius: 12px;
+          --card-shadow: 0 8px 24px rgba(2,6,23,0.06);
+          --transition-fast: 180ms;
+          --sidebar-width: 280px;
+          --sidebar-mobile-width: 75vw;
+          --touch-size: 44px;
+        }
+
+        /* Base resets + typography aligned with exame.html */
+        html { box-sizing: border-box; font-size: 16px; }
+        *, *::before, *::after { box-sizing: inherit; }
+
+        body {
+          margin: 0;
+          min-height: 100vh;
+          font-family: 'Montserrat', sans-serif;
+          color: var(--dark-gray);
+          background: var(--pure-white);
+          -webkit-font-smoothing: antialiased;
+          -moz-osx-font-smoothing: grayscale;
+          line-height: 1.45;
+        }
+
+        .sr-only{
+          position: absolute !important;
+          width: 1px; height: 1px;
+          padding: 0; margin: -1px;
+          overflow: hidden; clip: rect(0,0,0,0);
+          white-space: nowrap; border: 0;
+        }
+
+        a { color: var(--primary-red); text-decoration: none; }
+        a:hover, a:focus { text-decoration: underline; }
+
+        /* Sidebar */
+        #fh5co-aside {
+          width: var(--sidebar-width);
+          position: fixed;
+          left: 0; top: 0; bottom: 0;
+          background: var(--pure-white);
+          border-right: 1px solid var(--woodz-border);
+          padding: 40px 18px;
+          z-index: 1200;
+          overflow-y: auto;
+          -webkit-overflow-scrolling: touch;
+          transition: left .32s cubic-bezier(.39,.58,.57,1);
+        }
+
+        #fh5co-logo { margin:0 0 24px 6px; }
+        #fh5co-logo a { color: var(--dark-gray); text-transform: uppercase; font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 600; display: inline-block; text-decoration: none; }
+
+        #fh5co-main-menu { padding: 0; margin: 0 0 1rem 0; list-style: none; }
+        #fh5co-main-menu a {
+          display: block; padding: 10px 12px; color: var(--dark-gray); border-radius: 8px; font-family: 'Montserrat', sans-serif;
+        }
+        #fh5co-main-menu a:hover,
+        #fh5co-main-menu a:focus,
+        #fh5co-main-menu a:focus-visible {
+          background: var(--light-gray); color: var(--primary-red);
+          outline: none;
+        }
+
+        /* Search */
+        .search { position: relative; margin-top: 1.2rem; padding-right:6px; }
+        .search input[type="search"]{
+          width: 100%; padding: 10px 12px 10px 44px; border-radius: 8px; border: 1px solid #d1d5db; font: inherit; background: #fff; color: var(--dark-gray);
+        }
+        .search button.icon-btn {
+          position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+          background: transparent; border: 0; color: #9CA3AF; padding: 0; display:inline-flex; align-items:center; justify-content:center; cursor:pointer;
+        }
+
+        /* Mobile nav toggle */
+        #fh5co-nav-toggle { display: none; position: fixed; left: 18px; top: 18px; z-index: 1305; width: var(--touch-size); height: var(--touch-size); padding: 8px; border-radius: 8px; background: rgba(255,255,255,0.97); border: none; cursor: pointer; display: inline-flex; align-items:center; justify-content:center; color: var(--dark-gray); }
+        #fh5co-nav-toggle svg { width: 22px; height: 16px; display:block; }
+        #fh5co-nav-toggle:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; box-shadow: 0 4px 12px rgba(37,99,235,0.12); }
+
+        /* Main wrapper - keep offset equal to sidebar so main's left edge is right after the sidebar */
+        #fh5co-main {
+          margin-left: var(--sidebar-width);
+          padding: 0; /* important: remove extra padding so container can sit flush */
+          max-width: calc(100% - var(--sidebar-width));
+          transition: margin var(--transition-fast);
+          min-width: 0;
+        }
+
+        @media (max-width: 1024px) {
+          #fh5co-nav-toggle { display: inline-flex; }
+          #fh5co-main { margin-left: 0; width: 100%; padding: 18px; }
+          #fh5co-aside { left: -110%; width: var(--sidebar-mobile-width); max-width: 320px; box-shadow: 4px 0 20px rgba(0,0,0,0.12); }
+          #fh5co-aside.open { left: 0; }
+          .mobile-nav-overlay { display: block; position: fixed; inset:0; background: rgba(0,0,0,0.44); z-index:1190; opacity:0; pointer-events:none; transition: opacity .18s; }
+          .mobile-nav-overlay.active { opacity:1; pointer-events:auto; }
+        }
+
+        /* Focus / accessibility */
+        :focus { outline: none; }
+        :focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+        a:focus, button:focus, input:focus, textarea:focus { box-shadow: 0 0 0 4px rgba(37,99,235,0.12); border-radius:6px; }
+        button, .btn-hero, #fh5co-nav-toggle { min-height: var(--touch-size); min-width: var(--touch-size); -webkit-tap-highlight-color: transparent; }
+
+        @media (prefers-reduced-motion: reduce) {
+          * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+        }
+
+        /* Footer */
+        footer { background:#0f1724; color:#d1d5db; padding: 40px 0 18px; }
+        .footer-grid { display:grid; gap:1rem; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); max-width: var(--max-width); margin: 0 auto; padding: 0 1rem; }
+
+        /* --- Test page styles, updated to use exame.html tokens --- */
+
+        body.test-page {
+            background: var(--pure-white);
+            color: var(--dark-gray);
+            min-height: 100vh;
+            margin: 0;
+            padding: 18px;
+            font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, Helvetica, sans-serif;
+        }
+
+        .page-wrapper {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /*
+         Make the container visually flush to the sidebar (match exame.html):
+         - main already starts after the sidebar due to margin-left on #fh5co-main
+         - remove horizontal auto centering on desktop so left edge aligns with main's left
+         - keep internal padding to preserve spacing inside the container
+         - use same max-width/padding as exame.html
+        */
+        .container {
+            width:100%;
+            max-width:1100px;
+            background: var(--pure-white);
+            border-radius:14px;
+            padding:28px;
+            padding-left: 28px;
+            border:1px solid var(--woodz-border);
+            box-shadow: var(--card-shadow);
+            margin: 0;              /* flush to main's left edge (no auto centering) */
+        }
+
+        /* On smaller viewports, center the container again for better UX */
+        @media (max-width: 1024px) {
+          .container { margin: 18px auto 24px auto; max-width: 900px; padding: 1.3rem; }
+        }
+
+        /* Header styles matched to exame.html */
+        header{
+          text-align:center;
+          margin-bottom:18px;
+          padding-bottom:12px;
+          border-bottom:1px solid #f1f5f9;
+        }
+        header h1{
+          margin:0;
+          font-family:'Playfair Display',serif;
+          font-size:1.9rem;
+          color:var(--primary-red);
+          display:inline-flex;
+          gap:.6rem;
+          align-items:center;
+          font-weight:600;
+        }
+        header p{margin:.6rem 0 0;color:var(--muted)}
+
+        .test-area {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .ring-container {
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            gap:12px;
+        }
+
+        .ring-title{
+          font-weight:600;
+          color:var(--dark-gray);
+        }
+
+        .ring-svg {
+            background: linear-gradient(180deg, var(--light-gray), #ffffff);
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            display: block;
+            margin: auto;
+            box-shadow: 0 6px 18px rgba(0,0,0,.06);
+            outline: none;
+            border: 1px solid var(--woodz-border);
+        }
+
+        .small-ring-svg {
+            width: 150px;
+            height: 150px;
+        }
+
+        /* ring sectors use neutral dark fill; hover uses primary-red highlight for emphasis */
+        .ring-sector {
+            fill: #111827;
+            stroke: #e5e7eb;
+            stroke-width: 1;
+            cursor: pointer;
+            transition: fill var(--transition-fast), filter var(--transition-fast), outline var(--transition-fast);
+        }
+        .ring-sector:hover,
+        .ring-sector:focus-visible {
+            fill: #374151;
+            filter: brightness(1.05) drop-shadow(0 0 4px rgba(0,0,0,0.06));
+            outline: 2px solid rgba(37,99,235,0.12);
+            outline-offset: 1px;
+        }
+
+        .ring-center { fill: var(--light-gray); stroke: var(--woodz-border); }
+
+        .small-ring-svg .ring-sector[aria-hidden="true"] {
+            opacity: 0 !important;
+            pointer-events: none;
+        }
+
+        .result {
+            text-align: center;
+            font-size: 1.07rem;
+            margin: 1rem 0;
+            padding: .9rem;
+            min-height: 44px;
+            border-radius: 10px;
+            background: #f8fafc;
+            font-weight: 700;
+            outline: none;
+            color: var(--dark-gray);
+            border: 1px solid var(--woodz-border);
+        }
+        .result.correct { color: #166534; background: #ecfdf5; border-color: #bbf7d0; }
+        .result.incorrect { color: #b91c1c; background: #fff1f2; border-color: #fecaca; }
+
+        .score-container {
+            display: flex;
+            justify-content: center;
+            gap: 2.2rem;
+            margin: 1.2rem 0 1.5rem 0;
+            padding: 1.1rem .7rem;
+            background: #ffffff;
+            border-radius: 10px;
+            flex-wrap: wrap;
+            border: 1px solid var(--woodz-border);
+            box-shadow: 0 6px 18px rgba(0,0,0,.04);
+        }
+        .score-box { text-align: center; min-width: 80px; }
+        .score-value { font-size: 1.5rem; font-weight: 700; margin-bottom: .25em; color: var(--primary-red); }
+        .score-label { color: var(--muted); font-size: .97rem; }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+        button {
+            padding: 0.75rem 1.1rem;
+            font-size: 1rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--primary-red), #ef4444);
+            color: #fff;
+            border: none;
+            border-radius: 999px;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+            display: inline-flex;
+            align-items: center;
+            gap: .4em;
+            transition: transform .15s ease, box-shadow .15s ease;
+            font-family: inherit;
+        }
+        button:hover, button:focus-visible {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            outline: 2px solid rgba(37,99,235,0.12);
+            outline-offset: 2px;
+        }
+        button:active { transform: translateY(1px); }
+
+        .page-footer {
+            margin-top: 2em;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.96rem;
+            opacity: 0.95;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 1000px) {
+            .container { padding: 1.3rem; margin: 18px auto; max-width: 900px; }
+            .test-area { gap: 1.1rem; }
+            .ring-svg { width: 220px; height: 220px; }
+            .small-ring-svg { width: 92px; height: 92px; }
+        }
+        @media (max-width: 800px) {
+            .container { max-width: 98vw; margin: 12px auto; }
+            .test-area { flex-direction: column; align-items: center; gap: 1.8rem; }
+            header h1 { font-size: 1.4rem; padding-top: 4px;}
+            .ring-svg { width: 146px; height: 146px; }
+            .small-ring-svg { width: 68px; height: 68px; }
+            .controls { flex-direction: column; gap: .7rem; }
+            button { width: 100%; min-width: 140px; }
+            .page-footer { font-size: .91rem;}
+            .score-container { gap: 1.1rem; padding: .73rem .3rem;}
+        }
+        @media (max-width: 400px){
+            .container { padding: .28rem;}
+            .score-container,.page-footer { font-size: .85rem;}
+        }
+
+        .ring-sector:focus, .ring-sector:focus-visible {
+            outline: 2px solid rgba(201,240,255,0.9);
+            outline-offset: 2px;
+            filter: brightness(1.05) drop-shadow(0 0 1.5px rgba(37,99,235,0.12));
+        }
+        .ring-sector[tabindex="0"]:focus-visible { z-index: 4; }
+    </style>
+</head>
+<body class="test-page">
+  <!-- Skip link for keyboard users -->
+  <a class="sr-only" href="#fh5co-main">Pular para o conteúdo</a>
+
+  <!-- Toggle Celphone Menu (exact same as index.html) -->
+  <button id="fh5co-nav-toggle" class="js-fh5co-nav-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="fh5co-aside" type="button" style="position:fixed;left:18px;top:18px;z-index:1200;background:transparent;border:none;padding:8px;border-radius:8px;">
+    <span class="sr-only">Abrir navegação</span>
+    <svg width="28" height="20" viewBox="0 0 28 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect width="28" height="2" y="0" fill="#111"/>
+      <rect width="28" height="2" y="9" fill="#111"/>
+      <rect width="28" height="2" y="18" fill="#111"/>
+    </svg>
+  </button>
+
+  <!-- Overlay para quando o menu mobile estiver aberto (id igual ao index.html) -->
+  <div id="mobile-nav-overlay" class="mobile-nav-overlay" aria-hidden="true"></div>
+
+  <!-- Sidebar (made exactly like index.html) -->
+  <aside id="fh5co-aside" aria-label="Navegação principal">
+    <div id="fh5co-logo"><a href="/">ÓTICA HELENA</a></div>
+
+    <nav id="fh5co-main-menu" role="navigation">
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="about.html">Sobre</a></li>
+        <li><a href="contact.html">Contato</a></li>
+      </ul>
+    </nav>
+
+    <!-- Search (structure and semantics matched to index.html) -->
+    <div class="search" role="search" aria-label="Busca no site">
+      <label class="sr-only" for="sidebar-search-input">Buscar</label>
+      <input id="sidebar-search-input" type="search" placeholder="Busque no site..." aria-label="Buscar no site" />
+      <button id="sidebar-search-icon" class="icon-btn" aria-label="Pesquisar no site" title="Buscar">
+        <i class="fas fa-search" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div style="padding:20px;">
+      <div style="display:flex;gap:.5rem;margin-top:16px;">
+        <a href="https://www.facebook.com/oticahelenaoficial" aria-label="Facebook" style="display:inline-block;width:36px;height:36px;background:#f3f4f6;border-radius:8px;text-align:center;line-height:36px;color:#111" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook" aria-hidden="true"></i></a>
+        <a href="https://www.instagram.com/oticahelenaoficial/" aria-label="Instagram" style="display:inline-block;width:36px;height:36px;background:#f3f4f6;border-radius:8px;text-align:center;line-height:36px;color:#111" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+        <a href="https://wa.me/5524999118336" aria-label="WhatsApp" style="display:inline-block;width:36px;height:36px;background:#f3f4f6;border-radius:8px;text-align:center;line-height:36px;color:#111" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="page-wrapper">
+    <!-- Main content -->
+    <main id="fh5co-main" tabindex="-1" role="main">
+      <div class="container" role="region" aria-label="Exame de Acuidade Visual">
+          <header>
+            <h1 id="test-title"><i class="fas fa-eye" aria-hidden="true"></i> Teste de Acuidade Visual</h1>
+            <p>Identifique qual seção está faltando no círculo menor</p>
+          </header>
+
+          <div class="test-area" aria-live="polite">
+              <div class="ring-container">
+                  <div class="ring-title">Anel Grande</div>
+                  <svg class="ring-svg" id="big-ring-svg" viewBox="0 0 200 200" role="group" aria-label="Anel grande, selecione um setor"></svg>
+              </div>
+              
+              <div class="ring-container">
+                  <div class="ring-title">Anel Menor</div>
+                  <svg class="ring-svg small-ring-svg" id="small-ring-svg" viewBox="0 0 200 200" aria-label="Anel menor, um setor está invisível"></svg>
+              </div>
+          </div>
+          
+          <div class="controls">
+              <button id="new-test-btn" type="button" aria-label="Novo teste">Novo teste</button>
+          </div>
+
+          <div class="result" id="result" aria-live="polite">Clique em um setor para começar</div>
+
+          <div class="page-footer">
+              <p>Teste de acuidade visual - Versão minimalista</p>
+              <p>Última atualização: 2025-07-30 22:48:02 UTC</p>
+              <p>Usuário: clonegarden</p>
+          </div>
+      </div>
+
+      <!-- Footer -->
+      <footer role="contentinfo" aria-label="Rodapé do site">
+        <div class="footer-grid">
+          <div>
+            <h4 style="font-family:'Playfair Display',serif;margin:0 0 .5rem">Ótica Helena</h4>
+            <p style="margin:0;color:var(--muted)">Cuidando da sua visão com carinho e profissionalismo.</p>
+            <div style="display:flex;gap:.5rem;margin-top:.75rem">
+              <a href="https://www.facebook.com/oticahelenaoficial" aria-label="Facebook" target="_blank" rel="noopener noreferrer" style="color:inherit"><i class="fab fa-facebook" aria-hidden="true"></i></a>
+              <a href="https://www.instagram.com/oticahelenaoficial/" aria-label="Instagram" target="_blank" rel="noopener noreferrer" style="color:inherit"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+              <a href="https://wa.me/5524999118336" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer" style="color:inherit"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+            </div>
+          </div>
+
+          <div>
+            <h4 style="font-family:'Playfair Display',serif;margin:0 0 .5rem">Contato</h4>
+            <p style="margin:0;color:var(--muted)">Rua Coronel Carvalho, 177 - Centro, Angra dos Reis - RJ</p>
+            <p style="margin:0;color:var(--muted)"><a href="tel:+552433671012" style="color:inherit">+55 24 3367-1012</a></p>
+            <p style="margin:0;color:var(--muted)"><a href="mailto:contato@oticahelena.com.br" style="color:inherit">contato@oticahelena.com.br</a></p>
+          </div>
+
+          <div>
+            <h4 style="font-family:'Playfair Display',serif;margin:0 0 .5rem">Horário</h4>
+            <p style="margin:0;color:var(--muted)">Seg — Sex: 9h às 18h</p>
+            <p style="margin:0;color:var(--muted)">Sáb: 9h às 13h</p>
+            <p style="margin:0;color:var(--muted)">Dom: Fechado</p>
+          </div>
+        </div>
+
+        <div style="text-align:center;padding-top:14px;color:var(--muted)">© <span id="copyright-year"></span> Ótica Helena</div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Scripts -->
+
+  <script>
+    /* Search behavior: Enter key or click on search icon triggers search; internal page fallback then Google site search (copied from index.html) */
+    (function(){
+      document.addEventListener('DOMContentLoaded', function(){
+        const input = document.getElementById('sidebar-search-input');
+        const icon = document.getElementById('sidebar-search-icon');
+        if(!input) return;
+
+        async function doSearch(q){
+          if(!q) return;
+          q = q.trim();
+          if(!q) return;
+          const candidates = ['/search.html','/buscar.html','/blog.html'];
+          for(const path of candidates){
+            try{
+              const res = await fetch(path,{method:'HEAD'});
+              if(res && res.ok){ const sep = path.includes('?') ? '&' : '?'; window.location.href = `${path}${sep}q=${encodeURIComponent(q)}`; return; }
+            }catch(e){}
+          }
+          const site = window.location.hostname || 'oticahelena.com.br';
+          window.location.href = `https://www.google.com/search?q=site:${site}+${encodeURIComponent(q)}`;
+        }
+
+        input.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); doSearch(input.value); }});
+        if(icon){
+          icon.addEventListener('click', function(e){ e.preventDefault(); doSearch(input.value); });
+          icon.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); doSearch(input.value); }});
+        }
+      });
+    })();
+  </script>
+
+  <script>
+  // mobile interface improvements: updated toggle with aria-hidden and focus handling (copied from index.html)
+  (function(){
+    const toggle = document.getElementById('fh5co-nav-toggle');
+    const aside = document.getElementById('fh5co-aside');
+    const overlay = document.getElementById('mobile-nav-overlay');
+
+    if(toggle && aside){
+      aside.setAttribute('aria-hidden', 'true');
+      toggle.setAttribute('aria-expanded','false');
+
+      function openMenu(){
+        aside.classList.add('open');
+        aside.setAttribute('aria-hidden','false');
+        toggle.setAttribute('aria-expanded','true');
+        overlay.classList.add('active');
+        overlay.setAttribute('aria-hidden','false');
+        document.body.style.overflow = 'hidden';
+        const firstLink = aside.querySelector('a[href], button:not([disabled])');
+        if(firstLink) firstLink.focus();
+      }
+      function closeMenu(returnFocus = true){
+        aside.classList.remove('open');
+        aside.setAttribute('aria-hidden','true');
+        toggle.setAttribute('aria-expanded','false');
+        overlay.classList.remove('active');
+        overlay.setAttribute('aria-hidden','true');
+        document.body.style.overflow = '';
+        if(returnFocus) toggle.focus();
+      }
+
+      toggle.addEventListener('click', function(e){
+        e.preventDefault();
+        if(aside.classList.contains('open')) closeMenu();
+        else openMenu();
+      });
+
+      overlay && overlay.addEventListener('click', function(){ closeMenu(); });
+
+      document.addEventListener('keydown', function(e){
+        if(e.key === 'Escape' && aside.classList.contains('open')) closeMenu();
+      });
+
+      aside.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', function(){
+          if(window.innerWidth <= 1024) closeMenu();
+        });
+      });
+    }
+
+    function setHeroHeight(){
+      const slides = document.querySelectorAll('.carousel-slide, .flexslider .slides li');
+      const vh = window.innerHeight;
+      slides.forEach(s => {
+        if(window.innerWidth > 768){
+          s.style.height = vh + 'px';
+        } else {
+          s.style.height = 'auto';
+          s.style.minHeight = '60vh';
+        }
+      });
+    }
+    window.addEventListener('resize', setHeroHeight);
+    document.addEventListener('DOMContentLoaded', setHeroHeight);
+  })();
+  </script>
+
+  <script>
+    // Set copyright year
+    (function(){
+      const el = document.getElementById('copyright-year');
+      if (el) el.textContent = new Date().getFullYear();
+    })();
+  </script>
+
+  <script>
+    // exame3 logic (ring construction + interactions) - unchanged; visuals/layout handled by CSS above
+    document.addEventListener('DOMContentLoaded', function() {
+        const bigRingSvg = document.getElementById('big-ring-svg');
+        const smallRingSvg = document.getElementById('small-ring-svg');
+        const resultDisplay = document.getElementById('result');
+        const newTestBtn = document.getElementById('new-test-btn');
+
+        // palette for sectors (kept minimal)
+        const colors = ['#ef4444','#fb7185','#a78bfa','#7c3aed','#6366f1','#3b82f6','#38bdf8','#06b6d4'];
+        let missing = 0;
+
+        function build(){
+          bigRingSvg.innerHTML='';
+          smallRingSvg.innerHTML='';
+          missing = Math.floor(Math.random()*8);
+
+          for(let i=0;i<8;i++){
+            create(bigRingSvg,i,false,true);
+            create(smallRingSvg,i,i===missing,false);
+          }
+          resultDisplay.textContent='Identifique a seção faltante';
+        }
+
+        function create(container,i,isMissing,clickable){
+          const s=document.createElementNS("http://www.w3.org/2000/svg","g");
+          const path=document.createElementNS("http://www.w3.org/2000/svg","path");
+          // create same arc geometry as previous implementation (simplified here)
+          const centerX = 100;
+          const centerY = 100;
+          const outerRadius = container.id === 'big-ring-svg' ? 90 : 80;
+          const innerRadius = container.id === 'big-ring-svg' ? 60 : 50;
+          const startAngle = (i * 45 - 90) * Math.PI/180;
+          const endAngle = ((i+1) * 45 - 90) * Math.PI/180;
+          const x1 = centerX + outerRadius * Math.cos(startAngle);
+          const y1 = centerY + outerRadius * Math.sin(startAngle);
+          const x2 = centerX + outerRadius * Math.cos(endAngle);
+          const y2 = centerY + outerRadius * Math.sin(endAngle);
+          const x3 = centerX + innerRadius * Math.cos(endAngle);
+          const y3 = centerY + innerRadius * Math.sin(endAngle);
+          const x4 = centerX + innerRadius * Math.cos(startAngle);
+          const y4 = centerY + innerRadius * Math.sin(startAngle);
+          const d = `M ${x1},${y1} A ${outerRadius},${outerRadius} 0 0,1 ${x2},${y2} L ${x3},${y3} A ${innerRadius},${innerRadius} 0 0,0 ${x4},${y4} Z`;
+          path.setAttribute('d', d);
+          path.setAttribute('fill', colors[i]);
+          path.classList.add('ring-sector');
+
+          if(isMissing){
+            path.setAttribute('opacity','0');
+            path.setAttribute('aria-hidden','true');
+          }
+
+          if(clickable){
+            path.setAttribute('tabindex','0');
+            path.addEventListener('click', ()=>check(i));
+            path.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); check(i); }});
+          } else {
+            path.setAttribute('tabindex','-1');
+          }
+
+          s.appendChild(path);
+
+          // add small numeric label for big ring (visually hidden in small)
+          const txt = document.createElementNS("http://www.w3.org/2000/svg","text");
+          txt.setAttribute('x', 100);
+          txt.setAttribute('y', 30);
+          txt.setAttribute('fill','#fff');
+          txt.setAttribute('font-size','10');
+          txt.setAttribute('text-anchor','middle');
+          txt.setAttribute('transform', `rotate(${i*45} 100 100) translate(0,-55)`);
+          txt.textContent = i+1;
+          if(container.id === 'big-ring-svg') s.appendChild(txt);
+
+          container.appendChild(s);
+        }
+
+        function check(i){
+          if(i===missing){
+            resultDisplay.textContent='✅ Correto!';
+          }else{
+            resultDisplay.textContent=`❌ Incorreto — era ${missing+1}`;
+          }
+          setTimeout(build,900);
+        }
+
+        newTestBtn.addEventListener('click', build);
+        build();
+    });
+  </script>
+</body>
+</html>

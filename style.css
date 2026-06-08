@@ -1,0 +1,334 @@
+/* Estilos para o teste de anéis (Landolt Ring)
+   - Responsivo (desktop + mobile)
+   - Acessível: foco visível, tamanhos de toque, contraste, prefers-reduced-motion
+   - Variáveis CSS para fácil customização
+   - Correções: torna o fundo consistente via --page-bg, melhora empilhamento do pseudo-elemento que "recorta" o anel,
+     fornece fallback responsivo e ajustes de acessibilidade (estado desabilitado, touch-action, área de foco).
+*/
+
+/* Variáveis padrão - ajuste conforme necessário no seu HTML/Body */
+:root{
+    --ring-size: min(360px, 60vw);    /* tamanho responsivo do anel */
+    --ring-border: 8px;               /* largura da "borda" do anel (use px) */
+    --ring-color: #000;               /* cor do anel */
+    --page-bg: #ffffff;               /* cor de fundo da página/container (usada pelo recorte) */
+    --instructions-bg: #f0f8ff;
+    --btn-bg: #f0f0f0;
+    --btn-border: #ddd;
+    --btn-focus: #2541ff;
+    --text-color: #111;
+    --max-instructions-width: 500px;
+    --gap-size: 30px;                 /* largura do recorte do anel (aproximado) */
+    --dir-btn-min: 56px;              /* área mínima de toque recomendada */
+}
+
+/* Ajustes básicos e caixa */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Body usa a variável --page-bg para manter consistência com o recorte do anel.
+   Se você quiser um fundo diferente, sobrescreva --page-bg no body ou em um contêiner pai. */
+body {
+    background: var(--page-bg);
+    color: var(--text-color);
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Instruções / descrição */
+.instructions {
+    background: var(--instructions-bg);
+    padding: 15px;
+    border-radius: 8px;
+    margin: 20px auto;
+    text-align: left;
+    max-width: var(--max-instructions-width);
+    color: var(--text-color);
+    font-size: 1rem;
+    line-height: 1.4;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
+
+/* Container do anel - controla tamanho responsivo */
+.landolt-ring {
+    width: var(--ring-size);
+    max-width: 100%;
+    margin: 30px auto;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* O anel em si */
+.ring {
+    width: 100%;
+    aspect-ratio: 1 / 1; /* garante forma circular responsiva; fallback abaixo para navegadores sem suporte */
+    border: var(--ring-border) solid var(--ring-color);
+    border-radius: 50%;
+    position: relative;
+    background: transparent;
+    box-sizing: border-box;
+    z-index: 1; /* elemento base; pseudo ::after terá z-index maior para "recortar" a borda */
+    -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+    /* Interação por toque (evita comportamento estranho em alguns browsers) */
+    touch-action: manipulation;
+}
+
+/* Fallback para navegadores que não suportam aspect-ratio:
+   aplica um padding-top para manter proporção 1:1 */
+@supports not (aspect-ratio: 1 / 1) {
+    .ring {
+        width: 100%;
+        height: 0;
+        padding-top: 100%;
+    }
+    /* Conteúdo posicionado dentro do anel deve usar .ring > .inner (ver nota abaixo) */
+}
+
+/* Pseudo-elemento que cria a abertura (gap)
+   Usa a cor do fundo da página via --page-bg para "recortar" visualmente o anel.
+   O pseudo precisa estar acima da borda do anel para ocultá-la: usamos z-index.
+*/
+.ring::after {
+    content: "";
+    position: absolute;
+    background: var(--page-bg);
+    pointer-events: none;
+    z-index: 2;
+    /* Small anti-aliasing safeguard */
+    box-shadow: 0 0 0 0 rgba(0,0,0,0);
+    /* evita que o pseudo fique fora da área clicável/interativa */
+    will-change: transform, width, height, top, bottom, left, right;
+}
+
+/* Aberturas para direções padrão (top, right, bottom, left)
+   Ajustes consideram a espessura da borda para cobrir adequadamente */
+.ring[data-direction="top"]::after {
+    left: 50%;
+    transform: translateX(-50%);
+    top: calc(-1 * var(--ring-border));
+    width: var(--gap-size);
+    height: calc(var(--ring-border) * 2 + 14px);
+    border-radius: 4px;
+}
+
+.ring[data-direction="bottom"]::after {
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: calc(-1 * var(--ring-border));
+    width: var(--gap-size);
+    height: calc(var(--ring-border) * 2 + 14px);
+    border-radius: 4px;
+}
+
+.ring[data-direction="left"]::after {
+    top: 50%;
+    transform: translateY(-50%);
+    left: calc(-1 * var(--ring-border));
+    width: calc(var(--ring-border) * 2 + 14px);
+    height: var(--gap-size);
+    border-radius: 4px;
+}
+
+.ring[data-direction="right"]::after {
+    top: 50%;
+    transform: translateY(-50%);
+    right: calc(-1 * var(--ring-border));
+    width: calc(var(--ring-border) * 2 + 14px);
+    height: var(--gap-size);
+    border-radius: 4px;
+}
+
+/* Suporte para direções diagonais (opcional) - reduz o tamanho do recorte diagonal para parecer natural */
+.ring[data-direction="top-right"]::after {
+    right: calc(-1 * var(--ring-border));
+    top: calc(-1 * var(--ring-border));
+    width: calc(var(--gap-size) * 0.72);
+    height: calc(var(--gap-size) * 0.72);
+    border-radius: 6px;
+}
+
+.ring[data-direction="top-left"]::after {
+    left: calc(-1 * var(--ring-border));
+    top: calc(-1 * var(--ring-border));
+    width: calc(var(--gap-size) * 0.72);
+    height: calc(var(--gap-size) * 0.72);
+    border-radius: 6px;
+}
+
+.ring[data-direction="bottom-right"]::after {
+    right: calc(-1 * var(--ring-border));
+    bottom: calc(-1 * var(--ring-border));
+    width: calc(var(--gap-size) * 0.72);
+    height: calc(var(--gap-size) * 0.72);
+    border-radius: 6px;
+}
+
+.ring[data-direction="bottom-left"]::after {
+    left: calc(-1 * var(--ring-border));
+    bottom: calc(-1 * var(--ring-border));
+    width: calc(var(--gap-size) * 0.72);
+    height: calc(var(--gap-size) * 0.72);
+    border-radius: 6px;
+}
+
+/* Optional inner wrapper for content placed inside the ring (e.g. center marker).
+   If using the aspect-ratio fallback, place content in .ring > .inner and this keeps it centered. */
+.ring > .inner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Selector de direção (botões) - responsivo e acessível */
+.direction-selector {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(var(--dir-btn-min), 1fr));
+    gap: 10px;
+    max-width: 360px;
+    margin: 20px auto;
+    align-items: center;
+}
+
+/* Botões de direção: garantir mínimo de área de toque (44-56px é recomendado) */
+.dir-btn {
+    min-width: var(--dir-btn-min);
+    min-height: var(--dir-btn-min);
+    padding: 8px;
+    font-size: 1.25rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--btn-bg);
+    border: 2px solid var(--btn-border);
+    border-radius: 8px;
+    cursor: pointer;
+    color: var(--text-color);
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background .15s ease, box-shadow .15s ease, transform .08s ease;
+    touch-action: manipulation;
+}
+
+/* Hover e foco - foco visível para navegação por teclado */
+.dir-btn:hover,
+.dir-btn:active {
+    background: #e9e9ff;
+    transform: translateY(0);
+}
+
+.dir-btn:focus,
+.dir-btn:focus-visible {
+    outline: 3px solid var(--btn-focus);
+    outline-offset: 2px;
+    box-shadow: 0 2px 8px rgba(37,65,255,0.12);
+}
+
+/* Estado "pressionado" esperado para botões toggle (aria-pressed="true") */
+.dir-btn[aria-pressed="true"] {
+    background: #dfe4ff;
+    border-color: var(--btn-focus);
+}
+
+/* Estado desabilitado */
+.dir-btn[disabled],
+.dir-btn[aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+/* Melhor leitura e responsividade tipográfica */
+@media (max-width: 480px) {
+    .instructions {
+        font-size: 0.95rem;
+        padding: 12px;
+        margin: 16px 0;
+    }
+
+    :root {
+        --ring-size: min(300px, 80vw);
+        --gap-size: 26px;
+        --dir-btn-min: 48px;
+    }
+
+    .dir-btn {
+        font-size: 1.1rem;
+    }
+}
+
+/* Tema escuro: detecta preferências e ajusta cores para contraste */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --page-bg: #0b0b0d;
+        --instructions-bg: #07112a;
+        --btn-bg: #121216;
+        --btn-border: #2a2a32;
+        --btn-focus: #7da7ff;
+        --text-color: #e6eefc;
+        --ring-color: #fff;
+    }
+    /* garantir contraste do pseudo com o fundo escuro */
+    .ring::after { background: var(--page-bg); }
+}
+
+/* Respeitar preferência do usuário por redução de movimento */
+@media (prefers-reduced-motion: reduce) {
+    .dir-btn,
+    .ring,
+    .instructions {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* Acessibilidade extra: contraste alto quando preferido (opcional) */
+@media (prefers-contrast: more) {
+    :root {
+        --btn-border: #000;
+        --ring-color: #000;
+        --instructions-bg: #fff8dc;
+    }
+}
+
+/* Utility helpers (opcionais, facilitam integração com HTML) */
+.landolt-wrapper {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.controls {
+    margin-top: 12px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Visually-hidden but accessible (already defined as .sr-only) */
+/* Ensure focusable sr-only when content changes (managed via JS) */
+.sr-only[tabindex="-1"] {
+    outline: none;
+}
+
+/* Small visual polish for large viewports */
+@media (min-width: 900px) {
+    :root {
+        --ring-size: min(420px, 48vw);
+    }
+}
